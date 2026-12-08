@@ -45,7 +45,7 @@ tauri-plugin-dialog = { version = "2", default-features = false, features = ["xd
 # same version and features the dialog plugin already brings in.
 ashpd = { version = "0.11", default-features = false, features = ["tokio"] }
 # GTK's own clipboard (clipboard.rs); already in the tree via Tauri.
-gtk = "0.18"
+gtk = "0.19"
 
 [features]
 default = ["custom-protocol"]
@@ -56,12 +56,7 @@ custom-protocol = ["tauri/custom-protocol"]
 tauri = { version = "2", features = ["test"] }
 
 [target.'cfg(target_os = "linux")'.dev-dependencies]
-glib = "0.18.5"
-
-# RUSTSEC-2024-0429: retain GTK 0.18 compatibility with the out-pointer fix.
-# Provenance, validation, and removal instructions: vendor/README.md.
-[patch.crates-io]
-glib = { path = "vendor/glib-0.18.5" }
+glib = "0.22"
 
 [profile.release]
 codegen-units = 1
