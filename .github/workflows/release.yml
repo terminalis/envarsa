@@ -19,7 +19,7 @@
 # Studio, as ci.yml does. On MSVC the WebView2 loader is linked into the exe,
 # so no DLL ships beside it.
 #
-# `build-linux` runs the engine tests, and the GLib backport test with release
+# `build-linux` runs the engine tests, and the glib iterator test with release
 # optimisations, on the same setup as ci.yml, then builds the AppImage. It runs
 # on ubuntu-22.04 on purpose: the AppImage inherits the build host's glibc, so
 # it runs on Ubuntu 22.04+, Debian 12+ and peers. When GitHub retires that
@@ -137,7 +137,7 @@ jobs:
       - name: Run engine tests
         run: cargo test --locked --manifest-path src-tauri/Cargo.toml
 
-      - name: Test GLib security backport with release optimizations
+      - name: Test glib's string-array iterator with release optimizations
         run: cargo test --locked --manifest-path src-tauri/Cargo.toml --release --test glib_variant_str_iter
 
       - name: Build the AppImage

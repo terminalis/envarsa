@@ -49,7 +49,7 @@ flowchart LR
 | `commands/transfer.rs` | Revealing the store file, moving a store from a location chosen in an earlier version back to the default (the old file is left in place), copying an installed copy's library on a download's first run, and importing another store. |
 | `commands/tests.rs` | Every command end to end, over a real store in a temp folder, through Tauri's mock app. |
 
-`tests/glib_variant_str_iter.rs` proves the vendored glib security patch (`vendor/`, see `vendor/README.md`).
+`tests/glib_variant_str_iter.rs` checks glib's string-array iterator, the subject of RUSTSEC-2024-0429, which the release workflow runs with release optimizations.
 
 ### Frontend: `ui/`
 
