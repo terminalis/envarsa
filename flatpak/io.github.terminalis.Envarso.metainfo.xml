@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.terminalis.Envarsa</id>
+  <id>io.github.terminalis.Envarso</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
 
-  <name>Envarsa</name>
+  <name>Envarso</name>
   <summary>A local library for your .env files</summary>
   <developer id="io.github.terminalis">
-    <name>Envarsa</name>
+    <name>Envarso</name>
   </developer>
 
   <description>
     <p>
-      Envarsa keeps the environment values of all your projects in one library on your computer. Capture a
+      Envarso keeps the environment values of all your projects in one library on your computer. Capture a
       project’s .env file as a snapshot, find a value again with everything masked, and hand it back by copying
       it or writing a .env.local file.
     </p>
@@ -36,31 +36,35 @@
     </p>
   </description>
 
-  <launchable type="desktop-id">io.github.terminalis.Envarsa.desktop</launchable>
+  <launchable type="desktop-id">io.github.terminalis.Envarso.desktop</launchable>
   <provides>
-    <binary>envarsa</binary>
+    <binary>envarso</binary>
+    <id>io.github.terminalis.Envarsa</id>
   </provides>
+  <replaces>
+    <id>io.github.terminalis.Envarsa</id>
+  </replaces>
 
-  <url type="homepage">https://envarsa.dev</url>
-  <url type="bugtracker">https://github.com/terminalis/envarsa/issues</url>
-  <url type="vcs-browser">https://github.com/terminalis/envarsa</url>
+  <url type="homepage">https://envarso.com</url>
+  <url type="bugtracker">https://github.com/terminalis/envarso/issues</url>
+  <url type="vcs-browser">https://github.com/terminalis/envarso</url>
 
   <screenshots>
     <screenshot type="default">
       <caption>A project open, with its keys listed and every value hidden</caption>
-      <image>https://envarsa.dev/screenshots/demo.png</image>
+      <image>https://envarso.com/screenshots/demo.png</image>
     </screenshot>
     <screenshot>
       <caption>Looking back at an older snapshot of a project</caption>
-      <image>https://envarsa.dev/screenshots/feature-history.png</image>
+      <image>https://envarso.com/screenshots/feature-history.png</image>
     </screenshot>
     <screenshot>
       <caption>A key shared with two other projects, one with a different value</caption>
-      <image>https://envarsa.dev/screenshots/feature-shared.png</image>
+      <image>https://envarso.com/screenshots/feature-shared.png</image>
     </screenshot>
     <screenshot>
       <caption>Writing a .env.local from a project's .env.example</caption>
-      <image>https://envarsa.dev/screenshots/feature-write.png</image>
+      <image>https://envarso.com/screenshots/feature-write.png</image>
     </screenshot>
   </screenshots>
 

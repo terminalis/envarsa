@@ -10,7 +10,10 @@ use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
-pub const FORMAT: &str = "envarsa-store";
+pub const FORMAT: &str = "envarso-store";
+/// Envarsa's tag, in its stores and exports. Accepted on read and
+/// swapped for `FORMAT`, so the next save writes `FORMAT`.
+const ENVARSA_FORMAT: &str = "envarsa-store";
 pub const VERSION: u32 = 1;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -138,20 +141,21 @@ pub fn new_id() -> String {
 }
 
 pub fn parse_store(bytes: &[u8]) -> Result<Store, String> {
-    let store: Store =
+    let mut store: Store =
         serde_json::from_slice(bytes).map_err(|e| format!("store file is not valid JSON: {e}"))?;
-    if store.format != FORMAT {
+    if store.format != FORMAT && store.format != ENVARSA_FORMAT {
         return Err(format!(
-            "not an Envarsa store (format: \"{}\")",
+            "not an Envarso store (format: \"{}\")",
             store.format
         ));
     }
     if store.version > VERSION {
         return Err(format!(
-            "this store was written by a newer Envarsa (store version {}, app supports {})",
+            "this store was written by a newer Envarso (store version {}, app supports {})",
             store.version, VERSION
         ));
     }
+    store.format = FORMAT.to_string();
     Ok(store)
 }
 
@@ -358,7 +362,7 @@ pub fn backup_path(path: &Path) -> PathBuf {
 /// Durable write: create the parent dir if missing, write a temp file +
 /// fsync, then rename over the target. No backup — callers that want one
 /// make it before calling. Used both for the store and for the one place
-/// Envarsa writes into a project tree (a `.env*.local`), so a crash can
+/// Envarso writes into a project tree (a `.env*.local`), so a crash can
 /// never leave a torn file.
 ///
 /// Invariant: ATOMIC-WRITES (ARCHITECTURE.md).
@@ -432,7 +436,7 @@ pub(crate) mod fixtures {
 
     /// A fresh, empty directory under the system temp dir.
     pub fn tmp_dir(name: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("envarsa-test-{name}-{}", new_id()));
+        let dir = std::env::temp_dir().join(format!("envarso-test-{name}-{}", new_id()));
         fs::create_dir_all(&dir).unwrap();
         dir
     }
@@ -467,7 +471,7 @@ mod tests {
     #[test]
     fn plaintext_roundtrip_and_backup() {
         let dir = tmp_dir("plain");
-        let path = dir.join("envarsa.store");
+        let path = dir.join("envarso.store");
         let mut s = store_with_one_project();
 
         save(&mut s, &path, None).unwrap();
@@ -488,7 +492,7 @@ mod tests {
     #[test]
     fn encrypted_roundtrip() {
         let dir = tmp_dir("enc");
-        let path = dir.join("envarsa.store");
+        let path = dir.join("envarso.store");
         let mut s = store_with_one_project();
 
         save(&mut s, &path, Some("hunter2hunter2")).unwrap();
@@ -508,7 +512,7 @@ mod tests {
     #[test]
     fn protection_transitions_realign_the_backup() {
         let dir = tmp_dir("align");
-        let path = dir.join("envarsa.store");
+        let path = dir.join("envarso.store");
         let bak = backup_path(&path);
         let mut s = store_with_one_project();
 
@@ -768,5 +772,30 @@ mod tests {
         let bytes = serialize_store(&s);
         let err = parse_store(&bytes).unwrap_err();
         assert!(err.contains("newer"), "got: {err}");
+
+        s.version = VERSION;
+        s.format = "some-other-store".into();
+        let err = parse_store(&serialize_store(&s)).unwrap_err();
+        assert!(err.contains("some-other-store"), "got: {err}");
+    }
+
+    #[test]
+    fn an_envarsa_store_opens_and_saves_as_envarso() {
+        let dir = tmp_dir("legacy-format");
+        let path = dir.join("envarso.store");
+        let mut s = store_with_one_project();
+        s.format = ENVARSA_FORMAT.into();
+        fs::write(&path, serialize_store(&s)).unwrap();
+
+        let mut loaded = parse_store(&fs::read(&path).unwrap()).unwrap();
+        assert_eq!(loaded.format, FORMAT);
+        assert_eq!(loaded.projects[0].name, "alpha");
+
+        save(&mut loaded, &path, None).unwrap();
+        let text = fs::read_to_string(&path).unwrap();
+        assert!(text.contains(&format!("\"{FORMAT}\"")), "got: {text}");
+        assert!(!text.contains(ENVARSA_FORMAT));
+
+        fs::remove_dir_all(dir).ok();
     }
 }

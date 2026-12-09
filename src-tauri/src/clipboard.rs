@@ -31,7 +31,7 @@ fn write_clipboard(text: String) -> Result<(), String> {
     })
 }
 
-/// How long a copied secret stays on the clipboard before Envarsa
+/// How long a copied secret stays on the clipboard before Envarso
 /// clears it — matches the 30s reveal auto-hide.
 const CLIPBOARD_TTL: std::time::Duration = std::time::Duration::from_secs(30);
 
@@ -82,9 +82,9 @@ pub(crate) fn copy_secret_to_clipboard(text: String) -> Result<(), String> {
         .unwrap_or_else(|_| Err("could not write to the clipboard".into()))
 }
 
-/// Offer `text` on the clipboard. Envarsa keeps it and hands it out on
+/// Offer `text` on the clipboard. Envarso keeps it and hands it out on
 /// each paste, for CLIPBOARD_TTL; after that a paste gets nothing, even
-/// when Envarsa can't clear the clipboard because it isn't focused. When
+/// when Envarso can't clear the clipboard because it isn't focused. When
 /// the time is up it clears the clipboard, but only if it still owns it.
 /// A newer copy, or another app's, takes ownership, and GTK then drops
 /// the closure that holds the value.

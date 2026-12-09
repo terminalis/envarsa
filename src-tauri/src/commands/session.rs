@@ -311,7 +311,7 @@ mod tests {
     #[test]
     fn enable_encrypts_the_store_and_its_backup() {
         let dir = tmp_dir("enable");
-        let path = dir.join("envarsa.store");
+        let path = dir.join("envarso.store");
         let mut inner = inner_at(path.clone(), None);
         // A second save, so a plaintext .bak exists before the transition.
         store::save(inner.session.unlocked_mut().unwrap().0, &path, None).unwrap();
@@ -334,7 +334,7 @@ mod tests {
     #[test]
     fn change_and_disable_check_the_held_passphrase() {
         let dir = tmp_dir("change");
-        let path = dir.join("envarsa.store");
+        let path = dir.join("envarso.store");
         let mut inner = inner_at(path.clone(), Some(PASS));
 
         let wrong = change(&mut inner, "nope".into(), "new passphrase".into());
@@ -365,11 +365,11 @@ mod tests {
     #[test]
     fn a_failed_save_keeps_the_old_protection() {
         let dir = tmp_dir("reprotect-fail");
-        let mut inner = inner_at(dir.join("envarsa.store"), None);
+        let mut inner = inner_at(dir.join("envarso.store"), None);
         // A regular file where the store's folder should be: the save
         // cannot create it.
         fs::write(dir.join("blocker"), b"").unwrap();
-        inner.store_path = dir.join("blocker").join("envarsa.store");
+        inner.store_path = dir.join("blocker").join("envarso.store");
 
         assert!(enable(&mut inner, PASS.into()).is_err());
         assert_eq!(held(&inner), None, "memory never gets ahead of disk");

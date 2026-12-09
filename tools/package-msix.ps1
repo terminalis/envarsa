@@ -28,11 +28,11 @@ $makeappx = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin' -Recurse 
   Where-Object { $_.FullName -match '\\x64\\' } | Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
 if (-not $makeappx) { throw 'makeappx.exe not found. Install the Windows SDK (App Cert Kit / SDK).' }
 
-$exe = Join-Path $rel 'envarsa.exe'
+$exe = Join-Path $rel 'envarso.exe'
 if (-not (Test-Path $exe)) { throw "Missing build artifact: $exe (run the release build first)." }
 
 # Assemble a clean payload (do not reuse dist\ to avoid stale files).
-$payload = Join-Path $env:TEMP 'envarsa-msix-payload'
+$payload = Join-Path $env:TEMP 'envarso-msix-payload'
 if (Test-Path $payload) { Remove-Item $payload -Recurse -Force }
 New-Item -ItemType Directory -Force $payload | Out-Null
 Copy-Item $exe $payload
@@ -50,7 +50,7 @@ $mxText = $mxText -replace '(?m)^(\s*)Version="[\d.]+"', ('${1}Version="' + $ver
 # icon for each size (such as the 24 px unplated taskbar icon) and shows the
 # plain tile on an accent-coloured plate instead. makepri sits beside makeappx.
 $makepri = Join-Path (Split-Path $makeappx -Parent) 'makepri.exe'
-$priConfig = Join-Path $env:TEMP 'envarsa-priconfig.xml'
+$priConfig = Join-Path $env:TEMP 'envarso-priconfig.xml'
 & $makepri createconfig /cf $priConfig /dq en-US /o | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "makepri createconfig failed (exit $LASTEXITCODE)" }
 & $makepri new /pr $payload /cf $priConfig /of (Join-Path $payload 'resources.pri') /o | Out-Null
@@ -58,7 +58,7 @@ if ($LASTEXITCODE -ne 0) { throw "makepri failed (exit $LASTEXITCODE)" }
 
 $outDir = Join-Path $root 'out'
 New-Item -ItemType Directory -Force $outDir | Out-Null
-$out = Join-Path $outDir ('Envarsa_{0}_{1}.msix' -f $ver, $arch)
+$out = Join-Path $outDir ('Envarso_{0}_{1}.msix' -f $ver, $arch)
 if (Test-Path $out) { Remove-Item $out -Force }
 
 & $makeappx pack /o /d $payload /p $out

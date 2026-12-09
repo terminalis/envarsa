@@ -1,4 +1,4 @@
-// Envarsa — a local-first library for your environment values.
+// Envarso — a local-first library for your environment values.
 // Mostly a store-only librarian: it organizes, copies, and exports, and
 // never injects into processes. The one way it writes into a project
 // tree is an explicit, guarded export to a `.env*.local` file (never a
@@ -31,6 +31,7 @@ fn main() {
         .plugin(tauri_plugin_opener::init())
         .manage(AppState::default())
         .setup(|app| {
+            let migrated = state::migrate_envarsa_data(app.handle());
             let config_path = state::config_file_path(app.handle());
             let config = state::load_config(&config_path);
             let (store_path, env_override) = state::resolve_store_path(app.handle(), &config);
@@ -42,7 +43,10 @@ fn main() {
             } else {
                 None
             };
-            let mut session = state::init_session(&store_path);
+            let mut session = match migrated {
+                Ok(()) => state::init_session(&store_path),
+                Err(error) => state::Session::Corrupt { error },
+            };
             state::maybe_seed_demo(&mut session, &store_path);
             let mut inner =
                 state::Inner::new(store_path, config_path, config, env_override, session);
@@ -103,7 +107,7 @@ fn main() {
             commands::ui_log,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Envarsa");
+        .expect("error while running Envarso");
 }
 
 // Windows 11 lets a window pick its own caption color; Windows 10 rejects

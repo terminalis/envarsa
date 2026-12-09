@@ -13,7 +13,7 @@ use tauri::{AppHandle, State};
 
 // ---------------------------------------------------------------- export
 
-/// Export = save dialog; the user places the file themselves. Envarsa
+/// Export = save dialog; the user places the file themselves. Envarso
 /// never writes into a project tree on its own.
 #[tauri::command]
 pub async fn export_snapshot(
@@ -78,12 +78,12 @@ pub async fn export_store(
     passphrase: Option<String>,
 ) -> R<Option<String>> {
     let bytes = store_copy_bytes(&state, passphrase.as_deref())?;
-    let suggested = format!("envarsa-{}.store", chrono::Local::now().format("%Y-%m-%d"));
+    let suggested = format!("envarso-{}.store", chrono::Local::now().format("%Y-%m-%d"));
 
     let Some(path) = dialog_path(&app, move |d| {
         d.set_title("Export a copy of the store")
             .set_file_name(&suggested)
-            .add_filter("Envarsa store", &["store"])
+            .add_filter("Envarso store", &["store"])
             .blocking_save_file()
     })
     .await?
@@ -96,7 +96,7 @@ pub async fn export_store(
 
 // ------------------------------------------------------ write .env.local
 //
-// The one place Envarsa writes into a project tree. The target is always
+// The one place Envarso writes into a project tree. The target is always
 // a `.env*.local` (gitignored), never an example file (git-committed —
 // secrets would leak). The guard is enforced here on the final path; the
 // destination is staged behind an opaque token, so the webview never
@@ -525,7 +525,7 @@ mod tests {
         let (text, p) = plan_write(&path, &MERGE, RAW).unwrap();
         assert_eq!(
             text,
-            "# local\nLOCAL_ONLY=keep\nPORT=3000\n\n# Added by Envarsa\nAPI_KEY=secret\n"
+            "# local\nLOCAL_ONLY=keep\nPORT=3000\n\n# Added by Envarso\nAPI_KEY=secret\n"
         );
         assert_eq!(p.added, ["API_KEY"]);
         assert_eq!(p.substituted, ["PORT"]);
@@ -547,7 +547,7 @@ mod tests {
         let (text, p) = plan_write(Path::new("/nowhere/.env.local"), &fill, RAW).unwrap();
         assert_eq!(
             text,
-            "# API\nAPI_KEY=secret\nUNUSED=\n\n# Added by Envarsa\nPORT=3000\n"
+            "# API\nAPI_KEY=secret\nUNUSED=\n\n# Added by Envarso\nPORT=3000\n"
         );
         assert_eq!(p.substituted, ["API_KEY"]);
         assert_eq!(p.emptied, ["UNUSED"]);

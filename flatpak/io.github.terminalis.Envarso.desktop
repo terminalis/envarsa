@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Envarsa
+Name=Envarso
 Comment=A local library for your .env files
-Exec=envarsa
-Icon=io.github.terminalis.Envarsa
+Exec=envarso
+Icon=io.github.terminalis.Envarso
 Terminal=false
 Categories=Development;Utility;
 Keywords=env;dotenv;secrets;environment;variables;

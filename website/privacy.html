@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Privacy Policy — Envarsa</title>
-<meta name="description" content="Envarsa's privacy policy. Local-first: no accounts, no cloud, no telemetry. The only network connection is an opt-in, off-by-default update check against GitHub.">
-<link rel="canonical" href="https://envarsa.dev/privacy.html">
+<title>Privacy Policy — Envarso</title>
+<meta name="description" content="Envarso's privacy policy. Local-first: no accounts, no cloud, no telemetry. The only network connection is an opt-in, off-by-default update check against GitHub.">
+<link rel="canonical" href="https://envarso.com/privacy.html">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0f1116">
 <meta name="color-scheme" content="dark">
@@ -46,9 +46,9 @@
 <body>
 <header class="site-head">
   <div class="container nav-row">
-    <a class="brand" href="/" aria-label="Envarsa — home">
+    <a class="brand" href="/" aria-label="Envarso — home">
       <img src="/brand/mark.svg" width="26" height="26" alt="">
-      Envarsa
+      Envarso
     </a>
     <div class="nav-cta"><a class="btn btn-ghost btn-sm" href="/">&larr; Back to site</a></div>
   </div>
@@ -57,36 +57,36 @@
 <main>
   <div class="container">
     <p class="kicker"># privacy</p>
-    <h1><span class="accent">Envarsa</span> Privacy Policy</h1>
+    <h1><span class="accent">Envarso</span> Privacy Policy</h1>
     <p class="updated">Last updated: October 17, 2026</p>
 
     <p class="lede">
-      Envarsa is <strong>local-first</strong>. There are no accounts, no cloud, no telemetry, and no analytics.
+      Envarso is <strong>local-first</strong>. There are no accounts, no cloud, no telemetry, and no analytics.
       Your environment values stay in one file on your own machine and never leave it unless <strong>you</strong>
       export them.
     </p>
 
     <h2>What we collect</h2>
     <p>
-      <strong>Nothing.</strong> The developer operates no servers and receives no data from the app. Envarsa does
+      <strong>Nothing.</strong> The developer operates no servers and receives no data from the app. Envarso does
       not create an account, does not contain advertising or analytics SDKs, and does not transmit your projects,
       keys, or values anywhere.
     </p>
 
     <h2>Where your data lives</h2>
     <p>
-      Everything Envarsa stores lives locally in a single store file on your device: in an
-      <code>Envarsa Data</code> folder beside the portable exe or AppImage,
-      <code>%APPDATA%\com.envarsa.app\envarsa.store</code> in the Microsoft Store version, and
-      <code>~/.var/app/io.github.terminalis.Envarsa/data/envarsa.store</code> in the Linux Flatpak. The file is plaintext
+      Everything Envarso stores lives locally in a single store file on your device: in an
+      <code>Envarso Data</code> folder beside the portable exe or AppImage,
+      <code>%APPDATA%\io.github.terminalis.Envarso\envarso.store</code> in the Microsoft Store version, and
+      <code>~/.var/app/io.github.terminalis.Envarso/data/envarso.store</code> in the Linux Flatpak. The file is plaintext
       JSON by default, with optional passphrase encryption at rest in the standard
-      <a href="https://age-encryption.org" rel="noopener">age</a> format. It is never uploaded or synchronized by Envarsa; any backup is something you set up yourself.
+      <a href="https://age-encryption.org" rel="noopener">age</a> format. It is never uploaded or synchronized by Envarso; any backup is something you set up yourself.
     </p>
 
     <h2>The one network connection</h2>
     <div class="callout">
       <p>
-        Envarsa makes <strong>no network requests by default</strong>. The single exception is an
+        Envarso makes <strong>no network requests by default</strong>. The single exception is an
         <strong>opt-in update check that is off by default</strong>. It runs only if you turn it on in Settings,
         or when you click &ldquo;Check for updates.&rdquo;
       </p>
@@ -100,31 +100,31 @@
     </div>
     <p>When it runs, the update check makes <strong>one HTTPS GET</strong> to:</p>
     <ul>
-      <li><code>https://api.github.com/repos/terminalis/envarsa/releases/latest</code></li>
+      <li><code>https://api.github.com/repos/terminalis/envarso/releases/latest</code></li>
     </ul>
     <p>
       Its only purpose is to read the latest published release version tag and compare it with your installed
       version. It <strong>sends no environment values and no personal data</strong>. As with any web request,
       GitHub necessarily receives your device&rsquo;s IP address and a User-Agent string identifying the app
-      (<code>envarsa/&lt;version&gt;</code>); that request is handled under
+      (<code>envarso/&lt;version&gt;</code>); that request is handled under
       <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub&rsquo;s privacy statement</a>.
-      Nothing is downloaded or installed automatically — if a newer version exists, Envarsa simply opens the
+      Nothing is downloaded or installed automatically — if a newer version exists, Envarso simply opens the
       GitHub releases page in your browser so you can choose what to do.
     </p>
 
     <h2>Distribution channels</h2>
     <p>
-      If you install Envarsa from the <strong>Microsoft Store</strong>, Microsoft may collect standard
+      If you install Envarso from the <strong>Microsoft Store</strong>, Microsoft may collect standard
       acquisition and diagnostic information under its own
       <a href="https://privacy.microsoft.com/privacystatement" rel="noopener">privacy statement</a>; this is
-      Microsoft&rsquo;s data, not the developer&rsquo;s, and Envarsa adds no telemetry of its own on top of it.
-      Downloads from <a href="https://github.com/terminalis/envarsa/releases" rel="noopener">GitHub Releases</a>
+      Microsoft&rsquo;s data, not the developer&rsquo;s, and Envarso adds no telemetry of its own on top of it.
+      Downloads from <a href="https://github.com/terminalis/envarso/releases" rel="noopener">GitHub Releases</a>
       are subject to GitHub&rsquo;s policy.
     </p>
 
     <h2>Children&rsquo;s privacy</h2>
     <p>
-      Envarsa is a developer utility, is not directed at children, and collects no personal information from
+      Envarso is a developer utility, is not directed at children, and collects no personal information from
       anyone.
     </p>
 
@@ -137,7 +137,7 @@
     <h2>Contact</h2>
     <p>
       Questions about privacy can be raised on the project&rsquo;s issue tracker:
-      <a href="https://github.com/terminalis/envarsa/issues" rel="noopener">github.com/terminalis/envarsa/issues</a>.
+      <a href="https://github.com/terminalis/envarso/issues" rel="noopener">github.com/terminalis/envarso/issues</a>.
     </p>
   </div>
 </main>
@@ -145,15 +145,15 @@
 <footer>
   <div class="container">
     <div class="foot-row">
-      <a class="brand" href="/" aria-label="Envarsa — home">
+      <a class="brand" href="/" aria-label="Envarso — home">
         <img src="/brand/mark.svg" width="22" height="22" alt="">
-        Envarsa
+        Envarso
       </a>
       <span>MIT licensed</span>
       <nav class="foot-links" aria-label="Footer">
         <a href="/">Home</a>
-        <a href="https://github.com/terminalis/envarsa" rel="noopener">Source</a>
-        <a href="https://github.com/terminalis/envarsa/issues" rel="noopener">Issues</a>
+        <a href="https://github.com/terminalis/envarso" rel="noopener">Source</a>
+        <a href="https://github.com/terminalis/envarso/issues" rel="noopener">Issues</a>
       </nav>
     </div>
     <p class="foot-tag"># no cloud · no telemetry · no egress by default</p>

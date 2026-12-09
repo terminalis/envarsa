@@ -144,7 +144,7 @@ export async function loadProjects() {
   S.projects = await api.listProjects();
   if (S.selId && !S.projects.some((p) => p.id === S.selId)) S.selId = null;
   if (!S.selId && S.projects.length) {
-    const saved = localStorage.getItem('envarsa.sel');
+    const saved = localStorage.getItem('envarso.sel');
     S.selId = S.projects.some((p) => p.id === saved) ? saved : S.projects[0].id;
   }
 }
@@ -185,7 +185,7 @@ export async function refreshStatus() {
 
 export async function selectProject(id) {
   S.selId = id;
-  localStorage.setItem('envarsa.sel', id);
+  localStorage.setItem('envarso.sel', id);
   await loadView();
   render();
 }

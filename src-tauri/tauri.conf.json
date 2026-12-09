@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Envarsa",
+  "productName": "Envarso",
   "version": "../package.json",
-  "identifier": "com.envarsa.app",
+  "identifier": "io.github.terminalis.Envarso",
   "build": {
     "frontendDist": "../ui"
   },
@@ -11,7 +11,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Envarsa",
+        "title": "Envarso",
         "width": 1120,
         "height": 720,
         "minWidth": 880,
