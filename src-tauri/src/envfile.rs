@@ -324,7 +324,7 @@ pub fn merge_with_report(
             out.push(Line::Blank);
         }
         out.push(Line::Comment {
-            text: "# Added by Envarsa".to_string(),
+            text: "# Added by Envarso".to_string(),
         });
         for (k, v) in extra {
             report.added.push(k.clone());
@@ -522,7 +522,7 @@ mod tests {
             ("EXTRA".to_string(), "y".to_string()),
         ];
         let out = merge(&example, &source, AbsentPolicy::EmptyOut);
-        assert_eq!(out, "# header\nAPI_KEY=v\n\n# Added by Envarsa\nEXTRA=y\n");
+        assert_eq!(out, "# header\nAPI_KEY=v\n\n# Added by Envarso\nEXTRA=y\n");
     }
 
     #[test]
@@ -535,7 +535,7 @@ mod tests {
         let out = merge(&target, &source, AbsentPolicy::KeepTarget);
         assert_eq!(
             out,
-            "# local\nA=keepme\nB=new\n\n# Added by Envarsa\nC=added\n"
+            "# local\nA=keepme\nB=new\n\n# Added by Envarso\nC=added\n"
         );
     }
 
@@ -556,7 +556,7 @@ mod tests {
         let (text, r) = merge_with_report(&target, &source, AbsentPolicy::KeepTarget);
         assert_eq!(
             text,
-            "# t\nA=1\nB=new\nexport C=3\nB=new\n\n# Added by Envarsa\nD=d\nE=e\n"
+            "# t\nA=1\nB=new\nexport C=3\nB=new\n\n# Added by Envarso\nD=d\nE=e\n"
         );
         assert_eq!(
             r,
@@ -571,7 +571,7 @@ mod tests {
         let (text, r) = merge_with_report(&target, &source, AbsentPolicy::EmptyOut);
         assert_eq!(
             text,
-            "# t\nA=\nB=new\nexport C=\nB=new\n\n# Added by Envarsa\nD=d\nE=e\n"
+            "# t\nA=\nB=new\nexport C=\nB=new\n\n# Added by Envarso\nD=d\nE=e\n"
         );
         assert_eq!(r.emptied, keys(&["A", "C"]));
         assert!(r.kept.is_empty());

@@ -1,6 +1,6 @@
 # Architecture
 
-Envarsa is a Tauri 2 desktop app. It has two halves that ship together in one binary:
+Envarso is a Tauri 2 desktop app. It has two halves that ship together in one binary:
 
 - **`ui/`**, a no-build frontend. It uses plain ES modules served as they are, and draws the window.
 - **`src-tauri/`**, the Rust core. It owns the store file, the disk, the clipboard, the native dialogs and the
@@ -20,7 +20,7 @@ flowchart LR
   API -->|invoke| C["commands/* (IPC)"]
   C --> I["state.rs Inner: session · config · staged tokens"]
   C --> CORE["store · envfile · envpath · crypto"]
-  CORE --> DISK[("envarsa.store + .bak · config.json · .env*.local")]
+  CORE --> DISK[("envarso.store + .bak · config.json · .env*.local")]
   C --> CLIP["clipboard.rs"]
   C -. "events: env-file-dropped · env-drop-error · update-available" .-> H
   C --> U["update.rs"] --> GH["api.github.com"]
@@ -33,12 +33,12 @@ flowchart LR
 | File | What it owns |
 |---|---|
 | `main.rs` | Builds the app: plugins (single instance, dialog, opener), boot-time state, the drag-and-drop hook and the command list. It also sets the Windows title-bar colours. |
-| `state.rs` | Holds the in-memory state, meaning the session (unlocked, locked or corrupt), the config, and the tokens for picked files and write targets. It also resolves the store location (`ENVARSA_STORE_PATH`, then a location chosen in an earlier version, then `Envarsa Data` beside a downloaded build, otherwise app data, which in the Flatpak is the sandbox's own data folder), finds the store an installed copy kept (`com.envarsa.app`) for the first-run copy offer, loads `config.json` forgivingly, and seeds demo data (`ENVARSA_DEMO`, from `demo.json`). |
+| `state.rs` | Holds the in-memory state, meaning the session (unlocked, locked or corrupt), the config, and the tokens for picked files and write targets. At startup it moves an Envarsa library to Envarso's folder and file names. It also resolves the store location (`ENVARSO_STORE_PATH`, then a location chosen in an earlier version, then `Envarso Data` beside a downloaded build, otherwise app data, which in the Flatpak is the sandbox's own data folder), finds the store an installed copy of Envarsa kept (`com.envarsa.app`) for the first-run copy offer, loads `config.json` forgivingly, and seeds demo data (`ENVARSO_DEMO`, from `demo.json`). |
 | `store.rs` | Defines the store file: its format, serialization, `open` (plain or age), `save` with a `.bak`, `write_atomic`, `align_backup`, and `merge_import` for imports. |
 | `envfile.rs` | The `.env` line model (`Line`), which is also the editor's wire format. Covers parsing, serialization, value quoting, and the merge that writes `.env.local` and reports its changes in the same pass. |
 | `envpath.rs` | Classifies a file name as writable (`.env*.local`), an example (never written) or other, and gives the refusal text for the last two. |
 | `crypto.rs` | age passphrase encryption. An encrypted store is a plain age file. |
-| `clipboard.rs` | Copying a secret and clearing it after 30 s. On Windows: history and cloud exclusion, and retry with backoff. On Linux: GTK's clipboard, where Envarsa serves the value itself. |
+| `clipboard.rs` | Copying a secret and clearing it after 30 s. On Windows: history and cloud exclusion, and retry with backoff. On Linux: GTK's clipboard, where Envarso serves the value itself. |
 | `channel.rs` | How this copy was installed (direct download, Microsoft Store or Flatpak), detected once. It answers whether updates come through a store and whether the app runs sandboxed. |
 | `update.rs` | The opt-in update check and the only network code. It holds the three update commands, and compares against Tauri's version of the build (`package_info().version`). |
 | `commands/mod.rs` | Plumbing shared by the commands: `with_store`, `mutate`, `dialog_path`, `host_path` and `read_text_capped`. |
@@ -72,8 +72,8 @@ flowchart LR
 | `.github/workflows/release.yml` | Tagged releases: the portable Windows exe and the MSIX, the engine tests and the AppImage on Linux, and the Flatpak bundle (through `flatpak.yml`). The exe, the AppImage and the bundle are attached to the GitHub Release. After publishing, it redeploys the website and starts `publish.yml` in `terminalis/terminalis.github.io`, which adds the bundle to the signed Flatpak repository. |
 | `.github/workflows/flatpak.yml` | Builds and lints the Flatpak bundle in Flathub's CI image, on pull requests that touch the packaging or the dependencies, and for `release.yml`. |
 | `tools/package-msix.ps1`, `Package.appxmanifest`, `Assets/` | Microsoft Store packaging. |
-| `flatpak/`, `tools/flatpak-cargo-sources.sh` | The Flatpak: its manifest, desktop file and metainfo, and the script that lists every crate in `Cargo.lock` as a source for the offline build. On Linux the app identifier is `io.github.terminalis.Envarsa` (`tauri.linux.conf.json`); Windows keeps `com.envarsa.app`. `flatpak/README.md` covers building, linting and how the bundle reaches users. |
-| `website/` | envarsa.dev, published by `pages.yml`, which fills the newest release's version into the download links; `release.yml` redeploys it after each release. |
+| `flatpak/`, `tools/flatpak-cargo-sources.sh` | The Flatpak: its manifest, desktop file and metainfo, and the script that lists every crate in `Cargo.lock` as a source for the offline build. The app identifier is `io.github.terminalis.Envarso` on every platform, the same as the Flatpak ID. `flatpak/README.md` covers building, linting and how the bundle reaches users. |
+| `website/` | envarso.com, published by `pages.yml`, which fills the newest release's version into the download links; `release.yml` redeploys it after each release. |
 
 ## From the webview to disk
 
@@ -91,7 +91,7 @@ A user action goes around one loop. **Action, then state, then render:**
 `store::save` works in three steps:
 
 1. Serialize the store as pretty JSON, and encrypt it with age when the store is protected.
-2. Copy the current file to `envarsa.store.bak`.
+2. Copy the current file to `envarso.store.bak`.
 3. Write the new bytes through `write_atomic` (temp file, fsync, rename).
 
 `.env.local` writes and `config.json` also go through `write_atomic`.
@@ -156,8 +156,8 @@ place that enforces a rule names it in a comment.
 |---|---|---|
 | **PATHS-STAY-IN-CORE** | Nothing is read, imported or written at a path the webview supplies. Picks and drops become tokens (see above). Two paths the webview does send never select a file: `pick_write_target`'s folder only sets where the dialog opens, and the project folder is text the user typed. | `state.rs` token slots; `commands/*` |
 | **VALUES-ON-REVEAL** | Listings carry keys and structure, never values. Malformed lines are masked too, since they may hold a secret. A value crosses on an explicit reveal, and into the editor when the user opens it (`edit_lines`). A copy goes from the core straight to the clipboard. | `library::get_project` (`LineView`), `secrets.rs` |
-| **CLIPBOARD-CLEARS** | A copied secret stays out of Windows clipboard history and the cloud clipboard, and is cleared after 30 s. The clear happens only if it is still the latest copy and the clipboard still holds it. On Linux the copy goes through GTK's clipboard: Envarsa serves the value on each paste and stops after 30 s, so a later paste gets nothing even when Envarsa isn't focused. It clears the clipboard then only if it still owns it. | `clipboard.rs` |
-| **WRITES-ONLY-LOCAL** | The only file Envarsa writes into a project tree is a `.env*.local`, and only on an explicit write. It is checked on the final path, just before writing. An example file is only ever read. | `envpath.rs`, `export::guard_writable_local` |
+| **CLIPBOARD-CLEARS** | A copied secret stays out of Windows clipboard history and the cloud clipboard, and is cleared after 30 s. The clear happens only if it is still the latest copy and the clipboard still holds it. On Linux the copy goes through GTK's clipboard: Envarso serves the value on each paste and stops after 30 s, so a later paste gets nothing even when Envarso isn't focused. It clears the clipboard then only if it still owns it. | `clipboard.rs` |
+| **WRITES-ONLY-LOCAL** | The only file Envarso writes into a project tree is a `.env*.local`, and only on an explicit write. It is checked on the final path, just before writing. An example file is only ever read. | `envpath.rs`, `export::guard_writable_local` |
 | **ATOMIC-WRITES** | The store, `config.json` and `.env.local` are written through a temp file, fsync and rename, so a crash can't leave a torn file. The store keeps a `.bak` of its previous version. | `store::write_atomic`, `store::save` |
 | **MEMORY-FOLLOWS-DISK** | The live store changes only after its save succeeds. A protection change adopts the new passphrase only after saving under it. | `commands::mutate`, `session::reprotect` |
 | **BACKUP-MATCHES-PROTECTION** | After encryption is turned on, changed or turned off, the `.bak` is rewritten under the new protection, so no plaintext copy survives encrypting. | `store::align_backup` via `reprotect` |
@@ -179,4 +179,4 @@ Two more rules support these:
   `cargo test -- --ignored copy`; on Linux, `xvfb-run` provides one.
 - **`tools/check-contract.sh`** checks that both sides stay wired.
 - **The UI itself** can be clicked through in a plain browser against `mock.js`, or in the app with
-  `ENVARSA_DEMO=1 npm run dev`.
+  `ENVARSO_DEMO=1 npm run dev`.

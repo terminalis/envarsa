@@ -1,4 +1,4 @@
-//! How this copy of Envarsa was installed: downloaded from GitHub,
+//! How this copy of Envarso was installed: downloaded from GitHub,
 //! from the Microsoft Store, or as a Flatpak. Detected once and cached;
 //! the rest of the core asks this module instead of probing the system
 //! itself.
@@ -52,7 +52,7 @@ fn detect() -> Channel {
     Channel::Direct
 }
 
-/// True when Envarsa is running as its packaged (MSIX / Microsoft Store)
+/// True when Envarso is running as its packaged (MSIX / Microsoft Store)
 /// build. Store users are updated through the Store, so the in-app update
 /// check — which points at GitHub releases — must be suppressed in that
 /// case. Detected via the Win32 `GetCurrentPackageFullName` (the Win32
@@ -93,7 +93,7 @@ mod tests {
         let dir = crate::store::fixtures::tmp_dir("flatpak-info");
         let info = dir.join(".flatpak-info");
         assert!(!in_flatpak(&info));
-        std::fs::write(&info, "[Application]\nname=io.github.terminalis.Envarsa\n").unwrap();
+        std::fs::write(&info, "[Application]\nname=io.github.terminalis.Envarso\n").unwrap();
         assert!(in_flatpak(&info));
     }
 }

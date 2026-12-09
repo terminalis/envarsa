@@ -1,6 +1,6 @@
 {
-  "name": "Envarsa",
-  "short_name": "Envarsa",
+  "name": "Envarso",
+  "short_name": "Envarso",
   "description": "A local-first .env manager for Windows and Linux.",
   "start_url": "/",
   "scope": "/",

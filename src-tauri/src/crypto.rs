@@ -1,11 +1,11 @@
 //! Opt-in passphrase encryption of the store file, using the standard
 //! age format (scrypt passphrase recipient).
 //!
-//! Deliberate choice: an encrypted Envarsa store is a plain age file,
-//! so the user can always decrypt it without Envarsa:
+//! Deliberate choice: an encrypted Envarso store is a plain age file,
+//! so the user can always decrypt it without Envarso:
 //!
 //! ```text
-//! age -d envarsa.store > store.json
+//! age -d envarso.store > store.json
 //! ```
 //!
 //! Ownership of the bytes survives the tool.

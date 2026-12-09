@@ -1,4 +1,4 @@
-//! The update check — the only code in Envarsa that touches the
+//! The update check — the only code in Envarso that touches the
 //! network, kept in one module so the whole egress surface is a single
 //! audit. One hardcoded HTTPS GET to GitHub with an 8s timeout, no
 //! redirects, the platform's own TLS stack (schannel on Windows,
@@ -22,8 +22,8 @@ use tauri_plugin_opener::OpenerExt;
 
 /// Opened in the browser when an update is found. A compile-time
 /// constant — nothing fetched ever becomes a link.
-const RELEASES_PAGE_URL: &str = "https://github.com/terminalis/envarsa/releases/latest";
-const LATEST_RELEASE_API: &str = "https://api.github.com/repos/terminalis/envarsa/releases/latest";
+const RELEASES_PAGE_URL: &str = "https://github.com/terminalis/envarso/releases/latest";
+const LATEST_RELEASE_API: &str = "https://api.github.com/repos/terminalis/envarso/releases/latest";
 const TIMEOUT: Duration = Duration::from_secs(8);
 /// The release JSON is ~10-30 KB; cap reads hard anyway.
 const MAX_BODY_BYTES: u64 = 256 * 1024;
@@ -44,7 +44,7 @@ fn agent(running: &semver::Version) -> ureq::Agent {
         .max_redirects(0)
         .https_only(true)
         // GitHub's API rejects requests without a User-Agent.
-        .user_agent(format!("envarsa/{running}"))
+        .user_agent(format!("envarso/{running}"))
         .build()
         .new_agent()
 }
@@ -254,9 +254,9 @@ mod tests {
     #[test]
     fn release_json_yields_the_tag() {
         let body = r#"{
-            "url": "https://api.github.com/repos/terminalis/envarsa/releases/1",
+            "url": "https://api.github.com/repos/terminalis/envarso/releases/1",
             "tag_name": "v0.2.0",
-            "name": "Envarsa 0.2.0",
+            "name": "Envarso 0.2.0",
             "body": "release notes are never parsed or shown"
         }"#;
         assert_eq!(parse_latest_response(body).unwrap().to_string(), "0.2.0");

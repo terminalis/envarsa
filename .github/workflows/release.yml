@@ -2,8 +2,8 @@
 # portable Windows exe, the portable Linux AppImage and the Flatpak bundle.
 # The MSIX for the Microsoft Store is built alongside. The exe and the
 # AppImage carry the version in their names
-# (Envarsa_x.y.z_x64.exe, Envarsa_x.y.z_amd64.AppImage); either keeps its
-# library in the Envarsa Data folder beside it, so a newer file saved into
+# (Envarso_x.y.z_x64.exe, Envarso_x.y.z_amd64.AppImage); either keeps its
+# library in the Envarso Data folder beside it, so a newer file saved into
 # the same folder picks the library up.
 #
 # Triggers on version tags (v0.1.0, v1.2.3, ...): push the tag and the release
@@ -69,8 +69,8 @@ jobs:
         env:
           VERSION: ${{ steps.read.outputs.version }}
         run: |
-          if ! grep -qF "<release version=\"$VERSION\"" flatpak/io.github.terminalis.Envarsa.metainfo.xml; then
-            echo "flatpak/io.github.terminalis.Envarsa.metainfo.xml has no <release version=\"$VERSION\"> entry" >&2
+          if ! grep -qF "<release version=\"$VERSION\"" flatpak/io.github.terminalis.Envarso.metainfo.xml; then
+            echo "flatpak/io.github.terminalis.Envarso.metainfo.xml has no <release version=\"$VERSION\"> entry" >&2
             exit 1
           fi
 
@@ -94,7 +94,7 @@ jobs:
         shell: pwsh
         env:
           VERSION: ${{ needs.version.outputs.version }}
-        run: Copy-Item src-tauri/target/release/envarsa.exe "Envarsa_${env:VERSION}_x64.exe"
+        run: Copy-Item src-tauri/target/release/envarso.exe "Envarso_${env:VERSION}_x64.exe"
 
       - name: Package MSIX for the Microsoft Store
         shell: pwsh
@@ -105,14 +105,14 @@ jobs:
       - name: Attach artifacts to the run
         uses: actions/upload-artifact@v7
         with:
-          name: envarsa-windows-x64
-          path: Envarsa_*_x64.exe
+          name: envarso-windows-x64
+          path: Envarso_*_x64.exe
 
       # Not zipped: the artifact is the .msix itself, named after the file.
       - name: Attach MSIX to the run
         uses: actions/upload-artifact@v7
         with:
-          path: out/Envarsa_*.msix
+          path: out/Envarso_*.msix
           archive: false
 
   build-linux:
@@ -146,7 +146,7 @@ jobs:
       - name: Attach artifacts to the run
         uses: actions/upload-artifact@v7
         with:
-          name: envarsa-linux-x64
+          name: envarso-linux-x64
           path: src-tauri/target/release/bundle/appimage/*.AppImage
 
   build-flatpak:
@@ -181,7 +181,7 @@ jobs:
             dist/*_x64.exe \
             dist/*_amd64.AppImage \
             dist/*_x86_64.flatpak \
-            --verify-tag --generate-notes --title "Envarsa $VERSION"
+            --verify-tag --generate-notes --title "Envarso $VERSION"
 
       # The site's download buttons name the newest release's files. A
       # release created with GITHUB_TOKEN triggers no other workflow, but

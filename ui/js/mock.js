@@ -58,12 +58,12 @@ const target = { token: 'mock-target', path: `${DIR}\\.env.local`, dir: DIR, cla
 const PREVIEW = { resultEntryCount: 11, added: ['JWT_SECRET'], substituted: ['PORT', 'LOG_LEVEL'], emptied: [], kept: ['LOCAL_ONLY'], blocked: null };
 const EXAMPLE_PREVIEW = { resultEntryCount: 10, added: ['REDIS_URL'], substituted: ['PORT', 'DATABASE_URL'], emptied: ['MAILER_URL'], kept: [], blocked: null };
 const CAPTURED = { projectId: 'p-api', snapshotId: 's-latest', entryCount: 3 };
-const IMPORT_PATH = 'C:\\Users\\you\\Downloads\\envarsa-old-laptop.store';
+const IMPORT_PATH = 'C:\\Users\\you\\Downloads\\envarso-old-laptop.store';
 
 const COMMANDS = {
   store_status: () => ({
     state: S.locked ? 'locked' : 'unlocked',
-    storePath: 'C:\\Users\\you\\AppData\\Roaming\\com.envarsa.app\\envarsa.store',
+    storePath: 'C:\\Users\\you\\AppData\\Roaming\\io.github.terminalis.Envarso\\envarso.store',
     encrypted: S.encrypted, envOverride: false, customLocation: false, installedStore: null, backupExists: true,
     projectCount: PROJECTS.length, error: null, appVersion: '0.1.0-mock',
     updateAvailable: S.updateAvailable, autoUpdateCheck: S.autoUpdateCheck, channel: 'direct',
@@ -116,8 +116,8 @@ const COMMANDS = {
   change_passphrase: () => {},
   disable_encryption: () => { S.encrypted = false; },
   reveal_store: () => {},
-  move_store_to_default: () => 'D:\\sync\\envarsa.store',
-  export_store: () => 'C:\\Users\\you\\Desktop\\envarsa.store',
+  move_store_to_default: () => 'D:\\sync\\envarso.store',
+  export_store: () => 'C:\\Users\\you\\Desktop\\envarso.store',
   pick_import_store: () => 'mock-import',
   // The fixture import is encrypted with the passphrase "demo".
   inspect_import: ({ token, passphrase }) => {
@@ -142,7 +142,7 @@ const COMMANDS = {
 };
 
 export function installMock() {
-  console.warn('Envarsa UI running with the browser-preview mock (no Tauri).');
+  console.warn('Envarso UI running with the browser-preview mock (no Tauri).');
   window.__TAURI__ = {
     core: {
       invoke: (cmd, args = {}) =>

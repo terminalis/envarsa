@@ -18,7 +18,7 @@ export function gateView(S) {
 <div class="gate">
   <div class="gate-card">
     ${brandMark(56)}
-    <h1>Envarsa</h1>
+    <h1>Envarso</h1>
     <p class="muted">This store is encrypted. Enter the passphrase to unlock it.</p>
     <form data-form="unlock" class="gate-form">
       <input type="password" id="unlock-pass" placeholder="Passphrase" autocomplete="current-password" autofocus>
@@ -36,7 +36,7 @@ export function gateView(S) {
     ${brandMark(48)}
     <h1>The store could not be loaded</h1>
     <pre class="error-block mono">${esc(st.error || 'unknown error')}</pre>
-    <p class="muted">The store file is the source of truth and Envarsa won't touch it while it can't read it. Envarsa keeps the previous version next to it as <span class="mono">.bak</span>.</p>
+    <p class="muted">The store file is the source of truth and Envarso won't touch it while it can't read it. Envarso keeps the previous version next to it as <span class="mono">.bak</span>.</p>
     <div class="gate-actions">
       <button class="btn" data-act="reveal-store"><span class="btn-ic">${ICONS.folder}</span>Show the file</button>
       ${st.backupExists ? '<button class="btn" data-act="restore-backup">Restore the previous version</button>' : ''}
@@ -53,7 +53,7 @@ export function gateView(S) {
 
 // The About paragraph; store and direct builds differ only in how it ends.
 const aboutText = (st, ending) =>
-  `<p class="muted">Envarsa ${esc(st.appVersion)} — a local-first library for your environment values. It copies and exports, and never injects into processes; the one way it writes into a project tree is an explicit, guarded export to a <span class="mono">.env*.local</span> (never a committed example file). No cloud, no telemetry${ending}</p>`;
+  `<p class="muted">Envarso ${esc(st.appVersion)} — a local-first library for your environment values. It copies and exports, and never injects into processes; the one way it writes into a project tree is an explicit, guarded export to a <span class="mono">.env*.local</span> (never a committed example file). No cloud, no telemetry${ending}</p>`;
 
 function aboutSection(st, m) {
   if (st.channel === 'microsoft-store') {
@@ -64,7 +64,7 @@ function aboutSection(st, m) {
   if (st.channel === 'flatpak') {
     return `
       ${aboutText(st, ', and no network calls.')}
-      <p class="hint">Installed as a Flatpak. This build has no network access. Installed from the terminalis repository, it updates through <span class="mono">flatpak update</span> or your software center. Installed from a <span class="mono">.flatpak</span> file, it doesn't update — the FAQ on envarsa.dev shows how to switch it, and your library stays.</p>`;
+      <p class="hint">Installed as a Flatpak. This build has no network access. Installed from the terminalis repository, it updates through <span class="mono">flatpak update</span> or your software center. Installed from a <span class="mono">.flatpak</span> file, it doesn't update — the FAQ on envarso.com shows how to switch it, and your library stays.</p>`;
   }
   return `
       ${aboutText(st, ' — the only thing that ever leaves is an update check you trigger or opt into below: one request to GitHub for the latest release number.')}
@@ -73,16 +73,16 @@ function aboutSection(st, m) {
         ${st.updateAvailable ? `<button class="btn btn-accent" data-act="open-releases">Get ${esc(st.updateAvailable)} from GitHub</button>` : ''}
       </div>
       ${m.updError ? `<p class="form-error">${esc(m.updError)}</p>` : ''}
-      ${!m.updError && st.updateAvailable ? `<p class="hint">Envarsa <strong>${esc(st.updateAvailable)}</strong> is available — the button opens the releases page in your browser; nothing downloads or installs itself. Save the new version into this copy's folder so it keeps using the same <span class="mono">Envarsa Data</span>; the old file can then be deleted.</p>` : ''}
+      ${!m.updError && st.updateAvailable ? `<p class="hint">Envarso <strong>${esc(st.updateAvailable)}</strong> is available — the button opens the releases page in your browser; nothing downloads or installs itself. Save the new version into this copy's folder so it keeps using the same <span class="mono">Envarso Data</span>; the old file can then be deleted.</p>` : ''}
       ${!m.updError && !st.updateAvailable && m.updDone ? `<p class="hint">You're up to date — ${esc(st.appVersion)} is the latest release.</p>` : ''}
       <label class="check"><input type="checkbox" data-input="auto-update-toggle"${st.autoUpdateCheck ? ' checked' : ''}> Check for updates automatically</label>
-      <p class="hint">Off by default. When on, Envarsa asks GitHub for the newest release number shortly after launch, at most once a day — that request is the only network call the app makes, and nothing about your library goes with it.</p>`;
+      <p class="hint">Off by default. When on, Envarso asks GitHub for the newest release number shortly after launch, at most once a day — that request is the only network call the app makes, and nothing about your library goes with it.</p>`;
 }
 
 function protectionSection(st) {
   if (st.encrypted) {
     return `
-<p class="muted">The store is encrypted at rest with a passphrase (standard <span class="mono">age</span> format, scrypt). You can always decrypt the file yourself: <span class="mono">age -d envarsa.store</span></p>
+<p class="muted">The store is encrypted at rest with a passphrase (standard <span class="mono">age</span> format, scrypt). You can always decrypt the file yourself: <span class="mono">age -d envarso.store</span></p>
 <div class="settings-actions"><button class="btn" data-act="lock"><span class="btn-ic">${ICONS.lock}</span>Lock now</button></div>
 <form data-form="enc-change" class="stack">
   <h4>Change passphrase</h4>
@@ -122,7 +122,7 @@ function settingsModal(S, m) {
       <h3>Store file</h3>
       <p class="mono settings-path" title="${esc(st.storePath)}">${esc(st.storePath)}</p>
       ${st.channel === 'flatpak' ? '<p class="hint warn">Uninstalling with <span class="mono">flatpak uninstall --delete-data</span> also deletes this library — export a copy first.</p>' : ''}
-      ${st.envOverride ? '<p class="hint warn">Location forced by <span class="mono">ENVARSA_STORE_PATH</span> for this run.</p>' : ''}
+      ${st.envOverride ? '<p class="hint warn">Location forced by <span class="mono">ENVARSO_STORE_PATH</span> for this run.</p>' : ''}
       ${st.customLocation ? `
       <p class="hint">This library lives at a location chosen in an earlier version.</p>
       <div class="settings-actions"><button class="btn" data-act="move-store-to-default">Move to default location</button></div>` : ''}
@@ -148,12 +148,12 @@ function exportStoreModal(S, m) {
   const passFields = `
 <input type="password" name="pass" id="export-pass" placeholder="Transport passphrase (min. 8 characters)" autocomplete="off">
 <input type="password" name="confirm" placeholder="Repeat passphrase" autocomplete="off">
-<p class="hint">Standard <span class="mono">age</span> format — importing asks for this passphrase, and <span class="mono">age -d</span> opens the file anywhere, without Envarsa.</p>`;
+<p class="hint">Standard <span class="mono">age</span> format — importing asks for this passphrase, and <span class="mono">age -d</span> opens the file anywhere, without Envarso.</p>`;
   const plainNote = S.status.encrypted
     ? '<p class="hint warn">The copy will be plain, readable JSON — your store’s encryption does not carry over to it.</p>'
     : '<p class="hint">The copy will be plain, readable JSON — same as the store file itself.</p>';
   return modalShell({ cls: 'export-store', label: 'Export a copy of the store', title: 'Export a copy' }, `
-  <p class="muted">Saves the whole library — every project and its history — as one file, wherever you choose. The store Envarsa keeps using stays where it is.</p>
+  <p class="muted">Saves the whole library — every project and its history — as one file, wherever you choose. The store Envarso keeps using stays where it is.</p>
   <form data-form="export-store" class="stack">
     <label class="check"><input type="checkbox" name="enc" data-input="field" data-field="encrypt"${m.encrypt ? ' checked' : ''}> Encrypt the copy for transport</label>
     ${m.encrypt ? passFields : plainNote}
@@ -168,9 +168,9 @@ function exportStoreModal(S, m) {
 // The one-time offer on a downloaded build's first run (main.js opens it).
 function copyInstalledModal(S, m) {
   return modalShell({ cls: 'copy-installed', label: 'Copy your library?' }, `
-  <p>Envarsa found the library an installed copy keeps:</p>
+  <p>Envarso found the library an installed copy of Envarsa keeps:</p>
   <p class="mono settings-path" title="${esc(S.status.installedStore)}">${esc(S.status.installedStore)}</p>
-  <p class="muted">This copy keeps its library in the <span class="mono">Envarsa Data</span> folder beside it. Copying leaves the installed copy's file where it is.</p>
+  <p class="muted">This copy keeps its library in the <span class="mono">Envarso Data</span> folder beside it. Copying leaves the installed copy's file where it is.</p>
   <footer class="modal-foot">
     <button class="btn" data-act="close-modal">Start empty</button>
     <button class="btn btn-accent" data-act="copy-installed-store"${m.busy ? ' disabled' : ''}>${m.busy ? 'Copying…' : 'Copy the library'}</button>
@@ -295,7 +295,7 @@ export const forms = {
     const f = new FormData(form);
     const problem =
       passphraseProblem(f.get('pass'), f.get('confirm')) ||
-      (f.get('ack') ? '' : 'Tick the box — this is the one promise Envarsa cannot break for you.');
+      (f.get('ack') ? '' : 'Tick the box — this is the one promise Envarso cannot break for you.');
     formError(form, problem);
     if (problem) return;
     try {

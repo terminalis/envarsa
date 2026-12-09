@@ -66,7 +66,7 @@ const willWriteInto = (dir) => (dir
 
 function exampleBody(m) {
   const ex = m.example;
-  let body = `<p class="muted">Pick a <span class="mono">.env.example</span> for its <span class="mono">#</span> comments and key labels. Envarsa fills in this project’s values and writes a <span class="mono">.env.local</span> next to it — the example file is only read, never written.</p>`;
+  let body = `<p class="muted">Pick a <span class="mono">.env.example</span> for its <span class="mono">#</span> comments and key labels. Envarso fills in this project’s values and writes a <span class="mono">.env.local</span> next to it — the example file is only read, never written.</p>`;
   if (ex?.pickRequired) {
     body = `
 <p class="muted">Filling <span class="mono">${esc(ex.exampleName)}</span>’s comments and keys with this project’s values.</p>
@@ -93,7 +93,7 @@ ${body}
 function targetBody(m) {
   if (!m.token) {
     return `
-${m.pickRequired ? willWriteInto(m.dir) : '<p class="muted">This project has no remembered folder. Choose where to write its <span class="mono">.env.local</span> — Envarsa only writes to a <span class="mono">.env*.local</span>, never a committed example file.</p>'}
+${m.pickRequired ? willWriteInto(m.dir) : '<p class="muted">This project has no remembered folder. Choose where to write its <span class="mono">.env.local</span> — Envarso only writes to a <span class="mono">.env*.local</span>, never a committed example file.</p>'}
 <footer class="modal-foot">
   <button class="btn btn-accent" data-act="write-change-location">${m.pickRequired ? 'Choose where to write…' : 'Choose location…'}</button>
   <span class="spacer"></span>

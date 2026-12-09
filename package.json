@@ -1,8 +1,8 @@
 {
-  "name": "envarsa",
+  "name": "envarso",
   "version": "2.1.2",
   "private": true,
-  "description": "Envarsa — a local-first library for your environment values.",
+  "description": "Envarso — a local-first library for your environment values.",
   "scripts": {
     "dev": "tauri dev",
     "build": "tauri build",

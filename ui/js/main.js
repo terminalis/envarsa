@@ -139,6 +139,6 @@ window.addEventListener('unhandledrejection', (e) =>
     api.uiLog('info', `ui ready — state=${S.status?.state}, projects=${S.projects.length}`);
   } catch (err) {
     api.uiLog('error', `boot failed: ${errText(err)}`);
-    document.body.innerHTML = `<div class="gate"><div class="gate-card"><h1>Envarsa</h1><p class="form-error">Boot failed: ${esc(errText(err))}</p></div></div>`;
+    document.body.innerHTML = `<div class="gate"><div class="gate-card"><h1>Envarso</h1><p class="form-error">Boot failed: ${esc(errText(err))}</p></div></div>`;
   }
 })();

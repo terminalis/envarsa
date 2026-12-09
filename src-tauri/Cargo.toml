@@ -1,6 +1,6 @@
 [package]
-name = "envarsa"
-description = "Envarsa — a local-first library for your environment values."
+name = "envarso"
+description = "Envarso — a local-first library for your environment values."
 edition = "2021"
 rust-version = "1.77"
 

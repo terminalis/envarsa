@@ -12,13 +12,13 @@
   IgnorableNamespaces="uap uap2 uap3 uap10 desktop desktop6 rescap">
 
   <Identity
-    Name="terminalis.Envarsa"
+    Name="terminalis.Envarso"
     Publisher="CN=BA9A4DB5-7404-4BB9-B91C-1919E5F6D381"
     Version="2.1.2.0"
     ProcessorArchitecture="x64" />
 
   <Properties>
-    <DisplayName>Envarsa</DisplayName>
+    <DisplayName>Envarso</DisplayName>
     <PublisherDisplayName>terminalis</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -32,13 +32,13 @@
   </Resources>
 
   <Applications>
-    <Application Id="Envarsa"
-      Executable="envarsa.exe"
+    <Application Id="Envarso"
+      Executable="envarso.exe"
       EntryPoint="Windows.FullTrustApplication"
       uap10:TrustLevel="mediumIL"
       uap10:RuntimeBehavior="packagedClassicApp">
       <uap:VisualElements
-        DisplayName="Envarsa"
+        DisplayName="Envarso"
         Description="A local-first library for your environment variables."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\MedTile.png"

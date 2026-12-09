@@ -1204,7 +1204,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "envarsa"
+name = "envarso"
 version = "0.0.0"
 dependencies = [
  "age",

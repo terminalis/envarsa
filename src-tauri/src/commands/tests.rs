@@ -37,7 +37,7 @@ struct Env {
 impl Env {
     fn new(name: &str) -> Env {
         let dir = store::fixtures::tmp_dir(name);
-        let store_path = dir.join("envarsa.store");
+        let store_path = dir.join("envarso.store");
         let session = state::init_session(&store_path);
         let config = dir.join("config.json");
         let inner = Inner::new(store_path, config, Config::default(), false, session);
@@ -55,7 +55,7 @@ impl Env {
     }
 
     fn store_path(&self) -> PathBuf {
-        self.path("envarsa.store")
+        self.path("envarso.store")
     }
 
     /// The store as saved on disk (plaintext stores only).
@@ -343,7 +343,7 @@ fn keys_reused_across_projects_are_flagged_as_same_or_different() {
 
 /// Copying hands a value from the core straight to the OS clipboard.
 /// Needs a desktop session, so it is ignored by default:
-/// `cargo test -- --ignored copy`. On Linux Envarsa serves the copy
+/// `cargo test -- --ignored copy`. On Linux Envarso serves the copy
 /// itself, so it is gone once the test exits.
 #[test]
 #[ignore = "needs a desktop clipboard"]
@@ -653,7 +653,7 @@ fn at_custom_location(env: &Env) -> PathBuf {
         state::save_config(&inner.config_path, &inner.config)
     });
     set.unwrap();
-    env.path("data").join("envarsa.store")
+    env.path("data").join("envarso.store")
 }
 
 fn move_to(env: &Env, default: PathBuf) -> Result<String, String> {
@@ -729,7 +729,7 @@ fn moving_the_store_is_refused_under_the_env_var() {
     assert_eq!(env.status()["customLocation"], false);
 
     let err = move_to(&env, default.clone()).refused();
-    assert!(err.contains("ENVARSA_STORE_PATH"), "{err}");
+    assert!(err.contains("ENVARSO_STORE_PATH"), "{err}");
     assert!(!default.exists());
     assert_eq!(
         env.status()["storePath"],
@@ -839,7 +839,7 @@ fn a_merge_keeps_local_only_keys_and_updates_shared_ones() {
         "{text}"
     );
     assert!(!text.contains("oldport"));
-    assert!(text.contains("\n# Added by Envarsa\n"));
+    assert!(text.contains("\n# Added by Envarso\n"));
     assert!(text.contains("API_KEY=real-secret"));
     assert_eq!(
         p["resultEntryCount"],
@@ -884,7 +884,7 @@ fn an_example_scaffold_fills_values_and_never_leaks_placeholders() {
         "{text}"
     );
     assert!(!text.contains("put-your-key-here") && !text.contains("placeholder-value"));
-    assert!(text.contains("# Added by Envarsa") && text.contains("REGION=eu-west-1"));
+    assert!(text.contains("# Added by Envarso") && text.contains("REGION=eu-west-1"));
     assert_eq!(
         fs::read_to_string(&example).unwrap(),
         template,

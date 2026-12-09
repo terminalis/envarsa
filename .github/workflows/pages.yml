@@ -1,5 +1,5 @@
 # Deploys the static marketing site in website/ to GitHub Pages via Actions
-# (Settings -> Pages -> Source is "GitHub Actions"). The envarsa.dev custom
+# (Settings -> Pages -> Source is "GitHub Actions"). The envarso.com custom
 # domain is set in Settings -> Pages too: an Actions deploy ignores a CNAME
 # file, so the site doesn't carry one.
 #

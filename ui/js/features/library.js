@@ -47,7 +47,7 @@ export function railView(S) {
   const enc = S.status?.encrypted;
   return `
 <div class="rail-head">
-  <div class="brand">${brandMark(24)}<span class="brand-name">Envarsa</span></div>
+  <div class="brand">${brandMark(24)}<span class="brand-name">Envarso</span></div>
   <button class="btn btn-accent btn-block" data-act="open-capture"><span class="btn-ic">${ICONS.plus}</span>Capture</button>
   <button class="btn btn-block" data-act="open-editor-new" title="Create a project by hand — type variables and comments, kept in the store; no .env file needed"><span class="btn-ic">${ICONS.pencil}</span>New by hand</button>
 </div>
@@ -61,7 +61,7 @@ export function railView(S) {
   </button>
   <span class="spacer"></span>
   ${enc ? `<button class="icon-btn" data-act="lock" title="Lock the store">${ICONS.lock}</button>` : ''}
-  <button class="icon-btn${S.status?.updateAvailable ? ' has-update' : ''}" data-act="open-settings" title="Settings${S.status?.updateAvailable ? ` — Envarsa ${esc(S.status.updateAvailable)} is available` : ''}">${ICONS.settings}</button>
+  <button class="icon-btn${S.status?.updateAvailable ? ' has-update' : ''}" data-act="open-settings" title="Settings${S.status?.updateAvailable ? ` — Envarso ${esc(S.status.updateAvailable)} is available` : ''}">${ICONS.settings}</button>
 </div>`;
 }
 
@@ -149,7 +149,7 @@ export function sheetView(S) {
 <div class="hero-empty">
   ${brandMark(64)}
   <h2>Your env values, under one roof</h2>
-  <p>Capture a project's .env as a point-in-time snapshot. Envarsa keeps it durable, masked,<br>and ready to hand back — by copy or export — whenever you need it again.</p>
+  <p>Capture a project's .env as a point-in-time snapshot. Envarso keeps it durable, masked,<br>and ready to hand back — by copy or export — whenever you need it again.</p>
   <button class="btn btn-accent btn-lg" data-act="open-capture"><span class="btn-ic">${ICONS.plus}</span>Capture your first project</button>
   <p class="hero-hint">…or drop a .env file anywhere in this window, or <button class="link-btn" data-act="open-editor-new">build one by hand</button>.</p>
 </div>`;
@@ -343,7 +343,7 @@ export const actions = {
     await api.deleteProject(S.selId);
     S.modal = null;
     S.selId = null;
-    localStorage.removeItem('envarsa.sel');
+    localStorage.removeItem('envarso.sel');
     await refreshAfterMutation();
     toast(`Deleted ${m.name} from the library`);
   }),

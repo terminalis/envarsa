@@ -36,7 +36,7 @@ pub fn move_store_to_default(app: AppHandle, state: State<'_, AppState>) -> R<St
 pub(super) fn move_to_default(inner: &mut Inner, default: PathBuf) -> R<String> {
     if inner.env_override {
         return Err(
-            "the store location is currently forced by ENVARSA_STORE_PATH — unset it first".into(),
+            "the store location is currently forced by ENVARSO_STORE_PATH — unset it first".into(),
         );
     }
     // Earlier versions removed the old file only on a best-effort basis,
@@ -143,7 +143,7 @@ fn read_import_file(path: &Path, passphrase: Option<&str>) -> R<(bool, Option<St
         Ok(Opened::Encrypted(s)) => Ok((true, Some(s))),
         Ok(Opened::NeedsPassphrase) => Ok((true, None)),
         Err(e) if crypto::is_encrypted(&bytes) => Err(e),
-        Err(e) => Err(format!("that file is not an Envarsa store: {e}")),
+        Err(e) => Err(format!("that file is not an Envarso store: {e}")),
     }
 }
 
@@ -154,7 +154,7 @@ fn guard_not_live_store(state: &State<'_, AppState>, path: &Path) -> R<()> {
         _ => path == live,
     };
     if same {
-        return Err("that file is the store Envarsa is already using".into());
+        return Err("that file is the store Envarso is already using".into());
     }
     Ok(())
 }
@@ -177,8 +177,8 @@ fn pending_import_path(state: &State<'_, AppState>, token: &str) -> R<PathBuf> {
 #[tauri::command]
 pub async fn pick_import_store(app: AppHandle, state: State<'_, AppState>) -> R<Option<String>> {
     dialog_path(&app, |d| {
-        d.set_title("Import an Envarsa store")
-            .add_filter("Envarsa store", &["store", "bak"])
+        d.set_title("Import an Envarso store")
+            .add_filter("Envarso store", &["store", "bak"])
             .add_filter("All files", &["*"])
             .blocking_pick_file()
     })

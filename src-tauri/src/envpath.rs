@@ -1,4 +1,4 @@
-//! Classifies a target filename for the one place Envarsa writes into a
+//! Classifies a target filename for the one place Envarso writes into a
 //! project tree: a `.env*.local` file.
 //!
 //! The rule is enforced here, in the core, on the final resolved path —
@@ -33,7 +33,7 @@ impl NameClass {
                  committed to git, so secrets would leak. Write to a .env.local instead.",
             ),
             NameClass::Other => Some(
-                "Envarsa only writes to the .env*.local family (.env.local, .env.development.local, …), \
+                "Envarso only writes to the .env*.local family (.env.local, .env.development.local, …), \
                  which is gitignored.",
             ),
         }
