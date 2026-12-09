@@ -84,6 +84,27 @@
   </supports>
 
   <releases>
+    <release version="2.2.0" date="2026-12-09">
+      <description>
+        <p>
+          Envarsa is now Envarso, at envarso.com. Envarso opens libraries and exports made by Envarsa, and moves
+          your library to its new name on its first start.
+        </p>
+        <p>
+          The portable exe and the AppImage: save the new file into the same folder. The Envarsa Data folder
+          becomes Envarso Data, with your library in it.
+        </p>
+        <p>
+          The Flatpak's ID is now io.github.terminalis.Envarso. Installed from the terminalis repository,
+          flatpak update or your software center offers the switch, and your library moves with it. Installed
+          from a .flatpak file, export the library from Envarsa's Settings, install Envarso, and import it there.
+        </p>
+        <p>
+          The environment variables are now ENVARSO_STORE_PATH and ENVARSO_DEMO. After the move, Envarsa
+          itself no longer finds the library.
+        </p>
+      </description>
+    </release>
     <release version="2.1.2" date="2026-10-18">
       <description>
         <p>
