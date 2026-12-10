@@ -80,6 +80,14 @@
   </supports>
 
   <releases>
+    <release version="2.1.3" date="2026-12-10">
+      <description>
+        <p>
+          For the Microsoft Store only: Envarsa is now Envarso and no longer receives updates. A notice in the
+          library shows how to move: export the library, install Envarso, and import it there.
+        </p>
+      </description>
+    </release>
     <release version="2.1.2" date="2026-10-18">
       <description>
         <p>

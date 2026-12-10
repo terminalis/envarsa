@@ -46,7 +46,7 @@ flowchart LR
 | `commands/library.rs` | Listing, the project view with reuse badges, capture (from a paste, a picked file or a dropped file), the editor, project edits, delete, and restoring an older snapshot. |
 | `commands/secrets.rs` | Reveal, and copy to the clipboard. |
 | `commands/export.rs` | Exporting a snapshot or a copy of the store, and the whole `.env.local` write: staging, the write plan, preview and write. |
-| `commands/transfer.rs` | Revealing the store file, moving a store from a location chosen in an earlier version back to the default (the old file is left in place), copying an installed copy's library on a download's first run, and importing another store. |
+| `commands/transfer.rs` | Revealing the store file, moving a store from a location chosen in an earlier version back to the default (the old file is left in place), copying an installed copy's library on a download's first run, importing another store, and opening Envarso's Microsoft Store page. |
 | `commands/tests.rs` | Every command end to end, over a real store in a temp folder, through Tauri's mock app. |
 
 `tests/glib_variant_str_iter.rs` proves the vendored glib security patch (`vendor/`, see `vendor/README.md`).

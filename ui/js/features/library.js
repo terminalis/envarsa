@@ -12,6 +12,16 @@ import {
 const REVEAL_MS = 30_000;
 const MASK = '<span class="mask" aria-label="hidden value">••••••••••</span>';
 
+// ---------------------------------------------------------------- notice
+
+export function noticeView(S) {
+  if (S.status?.channel !== 'microsoft-store') return '';
+  return `
+<p><strong>Envarsa is now Envarso and no longer receives updates.</strong> To keep your library, export it here, install Envarso from the Microsoft Store, then import it there.</p>
+<button class="btn" data-act="open-export-store"><span class="btn-ic">${ICONS.download}</span>Export library</button>
+<button class="btn btn-accent" data-act="open-envarso">Get Envarso</button>`;
+}
+
 // ------------------------------------------------------------------ rail
 
 function projectListView(S) {
@@ -284,6 +294,7 @@ export const modals = {
 };
 
 export const actions = {
+  'open-envarso': run(async () => api.openEnvarsoPage()),
   'select-project': run(async (d) => selectProject(d.id)),
   'goto-project': run(async (d) => {
     S.popover = null;

@@ -59,7 +59,7 @@ function aboutSection(st, m) {
   if (st.channel === 'microsoft-store') {
     return `
       ${aboutText(st, ', and no network calls.')}
-      <p class="hint">Installed from the Microsoft Store — updates arrive through the Store automatically, so the in-app update check is off.</p>`;
+      <p class="hint">Installed from the Microsoft Store. Envarsa is now Envarso and no longer receives updates.</p>`;
   }
   if (st.channel === 'flatpak') {
     return `

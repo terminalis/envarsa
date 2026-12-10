@@ -137,6 +137,7 @@ const COMMANDS = {
   // Always "finds" an update, so the available state is clickable.
   check_for_updates: () => { S.updateAvailable = '9.9.9'; return { latest: '9.9.9', updateAvailable: true }; },
   set_auto_update_check: ({ enabled }) => { S.autoUpdateCheck = enabled; },
+  open_envarso_page: () => {},
   open_releases_page: () => {},
   ui_log: ({ level, message }) => console.log(`[ui:${level}]`, message),
 };

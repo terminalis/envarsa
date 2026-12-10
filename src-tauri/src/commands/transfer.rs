@@ -8,6 +8,16 @@ use std::path::{Path, PathBuf};
 use tauri::{AppHandle, State};
 use tauri_plugin_opener::OpenerExt;
 
+const ENVARSO_STORE_URL: &str = "https://apps.microsoft.com/detail/9NXMD8FFGQV1";
+
+/// Opens Envarso's Microsoft Store page in the default browser.
+#[tauri::command]
+pub fn open_envarso_page(app: AppHandle) -> R<()> {
+    app.opener()
+        .open_url(ENVARSO_STORE_URL, None::<&str>)
+        .map_err(|e| format!("could not open the Microsoft Store page: {e}"))
+}
+
 // ------------------------------------------------------------ store file
 
 #[tauri::command]

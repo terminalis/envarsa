@@ -93,6 +93,7 @@ fn main() {
             commands::transfer::reveal_store,
             commands::transfer::move_store_to_default,
             commands::transfer::copy_installed_store,
+            commands::transfer::open_envarso_page,
             update::check_for_updates,
             update::set_auto_update_check,
             update::open_releases_page,

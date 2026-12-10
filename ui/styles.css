@@ -73,9 +73,27 @@ body {
 .app {
   display: grid;
   grid-template-columns: 280px 1fr;
+  grid-template-rows: auto minmax(0, 1fr);
   height: 100vh;
 }
 .app.gated { display: none; }
+
+/* ------------------------------------------------------------ notice */
+
+.notice {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(219, 141, 84, 0.08);
+  border-bottom: 1px solid rgba(219, 141, 84, 0.25);
+  color: var(--warn);
+  line-height: 1.45;
+}
+.notice:empty { display: none; }
+.notice p { margin: 0; flex: 1; }
+.notice .btn { flex: none; }
 
 /* -------------------------------------------------------------- rail */
 

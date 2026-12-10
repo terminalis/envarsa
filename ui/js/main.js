@@ -24,6 +24,7 @@ const merge = (part) => Object.assign({}, ...FEATURES.map((f) => f[part]));
 mountViews(
   {
     gate: settings.gateView,
+    notice: library.noticeView,
     rail: library.railView,
     sheet: library.sheetView,
     popover: library.popoverView,

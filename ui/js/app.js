@@ -29,7 +29,7 @@ export const $ = (sel) => document.querySelector(sel);
 export const MODALS = {};
 
 // The page's fixed regions, drawn by feature views.
-const views = { gate: () => '', rail: () => '', sheet: () => '', popover: () => '' };
+const views = { gate: () => '', notice: () => '', rail: () => '', sheet: () => '', popover: () => '' };
 
 // main.js calls this once, after every feature module has loaded.
 export function mountViews(regions, modals) {
@@ -48,6 +48,7 @@ export function render() {
   $('#overlay').innerHTML = views.gate(S);
   const unlocked = S.status?.state === 'unlocked';
   $('#app').classList.toggle('gated', !unlocked);
+  $('#notice').innerHTML = unlocked ? views.notice(S) : '';
   $('#rail').innerHTML = unlocked ? views.rail(S) : '';
   $('#sheet').innerHTML = unlocked ? views.sheet(S) : '';
   renderModal();
