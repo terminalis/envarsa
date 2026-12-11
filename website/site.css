@@ -102,8 +102,6 @@ footer {
   padding: 34px 0 46px; margin-top: 30px;
   font-size: 13.5px; color: var(--faint);
 }
-.foot-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-.foot-row .brand { font-size: 15px; }
-.foot-links { display: flex; gap: 16px; margin-left: auto; flex-wrap: wrap; }
+.foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
 .foot-links a { color: var(--muted); }
 .foot-tag { margin-top: 12px; font-family: var(--mono); font-size: 12px; }
