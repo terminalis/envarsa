@@ -51,16 +51,16 @@ jobs:
         run: tools/flatpak-cargo-sources.sh
 
       - name: Lint the manifest
-        run: flatpak-builder-lint manifest flatpak/io.github.terminalis.Envarso.yml
+        run: flatpak-builder-lint manifest flatpak/com.envarso.envarso.yml
 
       - name: Build the bundle
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
-          manifest-path: flatpak/io.github.terminalis.Envarso.yml
+          manifest-path: flatpak/com.envarso.envarso.yml
           bundle: Envarso_${{ steps.read.outputs.version }}_x86_64.flatpak
           artifact-name: envarso-flatpak-x86_64
           build-dir: builddir
-          cache-key: flatpak-builder-${{ hashFiles('flatpak/io.github.terminalis.Envarso.yml', 'src-tauri/Cargo.lock') }}
+          cache-key: flatpak-builder-${{ hashFiles('flatpak/com.envarso.envarso.yml', 'src-tauri/Cargo.lock') }}
 
       - name: Lint the build
         run: flatpak-builder-lint --exceptions --user-exceptions flatpak/lint-exceptions.json repo repo

@@ -33,7 +33,7 @@ flowchart LR
 | File | What it owns |
 |---|---|
 | `main.rs` | Builds the app: plugins (single instance, dialog, opener), boot-time state, the drag-and-drop hook and the command list. It also sets the Windows title-bar colours. |
-| `state.rs` | Holds the in-memory state, meaning the session (unlocked, locked or corrupt), the config, and the tokens for picked files and write targets. At startup it moves an Envarsa library to Envarso's folder and file names. It also resolves the store location (`ENVARSO_STORE_PATH`, then a location chosen in an earlier version, then `Envarso Data` beside a downloaded build, otherwise app data, which in the Flatpak is the sandbox's own data folder), finds the store an installed copy of Envarsa kept (`com.envarsa.app`) for the first-run copy offer, loads `config.json` forgivingly, and seeds demo data (`ENVARSO_DEMO`, from `demo.json`). |
+| `state.rs` | Holds the in-memory state, meaning the session (unlocked, locked or corrupt), the config, and the tokens for picked files and write targets. It also resolves the store location (`ENVARSO_STORE_PATH`, then a location chosen in an earlier version, then `Envarso Data` beside a downloaded build, otherwise app data, which in the Flatpak is the sandbox's own data folder), loads `config.json` forgivingly, and seeds demo data (`ENVARSO_DEMO`, from `demo.json`). |
 | `store.rs` | Defines the store file: its format, serialization, `open` (plain or age), `save` with a `.bak`, `write_atomic`, `align_backup`, and `merge_import` for imports. |
 | `envfile.rs` | The `.env` line model (`Line`), which is also the editor's wire format. Covers parsing, serialization, value quoting, and the merge that writes `.env.local` and reports its changes in the same pass. |
 | `envpath.rs` | Classifies a file name as writable (`.env*.local`), an example (never written) or other, and gives the refusal text for the last two. |
@@ -46,7 +46,7 @@ flowchart LR
 | `commands/library.rs` | Listing, the project view with reuse badges, capture (from a paste, a picked file or a dropped file), the editor, project edits, delete, and restoring an older snapshot. |
 | `commands/secrets.rs` | Reveal, and copy to the clipboard. |
 | `commands/export.rs` | Exporting a snapshot or a copy of the store, and the whole `.env.local` write: staging, the write plan, preview and write. |
-| `commands/transfer.rs` | Revealing the store file, moving a store from a location chosen in an earlier version back to the default (the old file is left in place), copying an installed copy's library on a download's first run, and importing another store. |
+| `commands/transfer.rs` | Revealing the store file, moving a store from a location chosen in an earlier version back to the default (the old file is left in place), and importing another store. |
 | `commands/tests.rs` | Every command end to end, over a real store in a temp folder, through Tauri's mock app. |
 
 `tests/glib_variant_str_iter.rs` checks glib's string-array iterator, the subject of RUSTSEC-2024-0429, which the release workflow runs with release optimizations.
@@ -72,7 +72,7 @@ flowchart LR
 | `.github/workflows/release.yml` | Tagged releases: the portable Windows exe and the MSIX, the engine tests and the AppImage on Linux, and the Flatpak bundle (through `flatpak.yml`). The exe, the AppImage and the bundle are attached to the GitHub Release. After publishing, it redeploys the website and starts `publish.yml` in `terminalis/terminalis.github.io`, which adds the bundle to the signed Flatpak repository. |
 | `.github/workflows/flatpak.yml` | Builds and lints the Flatpak bundle in Flathub's CI image, on pull requests that touch the packaging or the dependencies, and for `release.yml`. |
 | `tools/package-msix.ps1`, `Package.appxmanifest`, `Assets/` | Microsoft Store packaging. |
-| `flatpak/`, `tools/flatpak-cargo-sources.sh` | The Flatpak: its manifest, desktop file and metainfo, and the script that lists every crate in `Cargo.lock` as a source for the offline build. The app identifier is `io.github.terminalis.Envarso` on every platform, the same as the Flatpak ID. `flatpak/README.md` covers building, linting and how the bundle reaches users. |
+| `flatpak/`, `tools/flatpak-cargo-sources.sh` | The Flatpak: its manifest, desktop file and metainfo, and the script that lists every crate in `Cargo.lock` as a source for the offline build. The app identifier is `com.envarso`, and the Flatpak ID `com.envarso.envarso`. `flatpak/README.md` covers building, linting and how the bundle reaches users. |
 | `website/` | envarso.com, published by `pages.yml`, which fills the newest release's version into the download links; `release.yml` redeploys it after each release. |
 
 ## From the webview to disk

@@ -11,9 +11,6 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 
 pub const FORMAT: &str = "envarso-store";
-/// Envarsa's tag, in its stores and exports. Accepted on read and
-/// swapped for `FORMAT`, so the next save writes `FORMAT`.
-const ENVARSA_FORMAT: &str = "envarsa-store";
 pub const VERSION: u32 = 1;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -141,9 +138,9 @@ pub fn new_id() -> String {
 }
 
 pub fn parse_store(bytes: &[u8]) -> Result<Store, String> {
-    let mut store: Store =
+    let store: Store =
         serde_json::from_slice(bytes).map_err(|e| format!("store file is not valid JSON: {e}"))?;
-    if store.format != FORMAT && store.format != ENVARSA_FORMAT {
+    if store.format != FORMAT {
         return Err(format!(
             "not an Envarso store (format: \"{}\")",
             store.format
@@ -155,7 +152,6 @@ pub fn parse_store(bytes: &[u8]) -> Result<Store, String> {
             store.version, VERSION
         ));
     }
-    store.format = FORMAT.to_string();
     Ok(store)
 }
 
@@ -777,25 +773,5 @@ mod tests {
         s.format = "some-other-store".into();
         let err = parse_store(&serialize_store(&s)).unwrap_err();
         assert!(err.contains("some-other-store"), "got: {err}");
-    }
-
-    #[test]
-    fn an_envarsa_store_opens_and_saves_as_envarso() {
-        let dir = tmp_dir("legacy-format");
-        let path = dir.join("envarso.store");
-        let mut s = store_with_one_project();
-        s.format = ENVARSA_FORMAT.into();
-        fs::write(&path, serialize_store(&s)).unwrap();
-
-        let mut loaded = parse_store(&fs::read(&path).unwrap()).unwrap();
-        assert_eq!(loaded.format, FORMAT);
-        assert_eq!(loaded.projects[0].name, "alpha");
-
-        save(&mut loaded, &path, None).unwrap();
-        let text = fs::read_to_string(&path).unwrap();
-        assert!(text.contains(&format!("\"{FORMAT}\"")), "got: {text}");
-        assert!(!text.contains(ENVARSA_FORMAT));
-
-        fs::remove_dir_all(dir).ok();
     }
 }
