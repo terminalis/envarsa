@@ -93,7 +93,7 @@ mod tests {
         let dir = crate::store::fixtures::tmp_dir("flatpak-info");
         let info = dir.join(".flatpak-info");
         assert!(!in_flatpak(&info));
-        std::fs::write(&info, "[Application]\nname=io.github.terminalis.Envarso\n").unwrap();
+        std::fs::write(&info, "[Application]\nname=com.envarso.envarso\n").unwrap();
         assert!(in_flatpak(&info));
     }
 }

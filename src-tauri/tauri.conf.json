@@ -2,7 +2,7 @@
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Envarso",
   "version": "../package.json",
-  "identifier": "io.github.terminalis.Envarso",
+  "identifier": "com.envarso",
   "build": {
     "frontendDist": "../ui"
   },

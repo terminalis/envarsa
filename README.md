@@ -24,11 +24,10 @@ with flatpak-builder from `flatpak/`; [flatpak/README.md](flatpak/README.md) cov
 it locally.
 
 The downloads are portable: the Windows exe and the AppImage keep the store and `config.json` in an
-`Envarso Data` folder beside themselves, so the library moves with the folder. On first run, a download
-offers to copy the library an installed copy of Envarsa kept. The Microsoft Store build uses
-`%APPDATA%\io.github.terminalis.Envarso\`, the Flatpak `~/.var/app/io.github.terminalis.Envarso/data/`, and dev
-builds the app's data folder (`%APPDATA%\io.github.terminalis.Envarso\`, or
-`~/.local/share/io.github.terminalis.Envarso/` on Linux).
+`Envarso Data` folder beside themselves, so the library moves with the folder. The Microsoft Store build uses
+`%APPDATA%\com.envarso\`, the Flatpak `~/.var/app/com.envarso.envarso/data/`, and dev
+builds the app's data folder (`%APPDATA%\com.envarso\`, or
+`~/.local/share/com.envarso/` on Linux).
 `ENVARSO_STORE_PATH` overrides it; `ENVARSO_DEMO=1` seeds sample projects. Serving `ui/` from
 any static server opens the UI in a plain browser against canned responses (`ui/js/mock.js`).
 

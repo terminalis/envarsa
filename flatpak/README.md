@@ -1,6 +1,6 @@
 # Flatpak
 
-`io.github.terminalis.Envarso.yml` builds Envarso as a Flatpak on the GNOME runtime. The app gets a Wayland window
+`com.envarso.envarso.yml` builds Envarso as a Flatpak on the GNOME runtime. The app gets a Wayland window
 (X11 as a fallback) and the GPU, and nothing else: no network, no filesystem access, no extra D-Bus names.
 Files come and go through the desktop portals.
 
@@ -25,8 +25,8 @@ flatpak install --user -y flathub org.flatpak.Builder
 From the repository root:
 
 ```sh
-flatpak run --command=flathub-build org.flatpak.Builder --install flatpak/io.github.terminalis.Envarso.yml
-flatpak run io.github.terminalis.Envarso
+flatpak run --command=flathub-build org.flatpak.Builder --install flatpak/com.envarso.envarso.yml
+flatpak run com.envarso.envarso
 ```
 
 `flathub-build` builds the way Flathub does, into `builddir/` and the OSTree repo `repo/`, with its cache in
@@ -34,14 +34,14 @@ flatpak run io.github.terminalis.Envarso
 like the one on GitHub Releases:
 
 ```sh
-flatpak build-bundle repo Envarso.flatpak io.github.terminalis.Envarso \
+flatpak build-bundle repo Envarso.flatpak com.envarso.envarso \
   --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo
 ```
 
 ## Lint
 
 ```sh
-flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest flatpak/io.github.terminalis.Envarso.yml
+flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest flatpak/com.envarso.envarso.yml
 flatpak run --command=flatpak-builder-lint org.flatpak.Builder repo repo
 ```
 

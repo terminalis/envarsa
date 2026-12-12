@@ -46,11 +46,6 @@ pub struct Config {
 const DATA_FOLDER: &str = "Envarso Data";
 pub const STORE_FILE: &str = "envarso.store";
 
-/// Envarsa's names for the data folder and the store file, which
-/// `migrate_envarsa_data` moves to Envarso's.
-const ENVARSA_DATA_FOLDER: &str = "Envarsa Data";
-const ENVARSA_STORE_FILE: &str = "envarsa.store";
-
 /// Where a downloaded build keeps its library: `Envarso Data` beside the
 /// program, so the library travels with it. None for the Microsoft Store
 /// and Flatpak builds and for dev builds, which keep the per-user folders.
@@ -190,9 +185,6 @@ pub struct Inner {
     /// win again on the next start.
     pub env_override: bool,
     pub session: Session,
-    /// The store an installed copy kept, offered once on a downloaded
-    /// build's first run; cleared once copied.
-    pub installed_store: Option<PathBuf>,
     /// At most one import is in flight; a new pick replaces it.
     pending_import: Option<PendingFile>,
     /// The `.env` file last picked or dropped for capture, so a capture
@@ -222,7 +214,6 @@ impl Inner {
             config,
             env_override,
             session,
-            installed_store: None,
             pending_import: None,
             pending_source: None,
             pending_target: None,
@@ -298,47 +289,6 @@ impl AppState {
     }
 }
 
-/// Moves Envarsa's library to Envarso's names before anything reads it:
-/// beside a downloaded build, `Envarsa Data` becomes `Envarso Data`; there
-/// and in the Flatpak's data dir (which Flatpak itself moves to the new
-/// app ID), `envarsa.store` and its `.bak` become `envarso.store`. Nothing
-/// is overwritten. An error means the library is still under its old name,
-/// so the caller must not create a fresh store.
-pub fn migrate_envarsa_data(app: &tauri::AppHandle) -> Result<(), String> {
-    if let Some(dir) = portable_dir() {
-        return migrate_portable(&dir);
-    }
-    if channel::current().sandboxed() {
-        let dir = app.path().data_dir().map_err(|e| e.to_string())?;
-        return migrate_store_files(&dir);
-    }
-    Ok(())
-}
-
-fn migrate_portable(dir: &Path) -> Result<(), String> {
-    move_if_new(&dir.with_file_name(ENVARSA_DATA_FOLDER), dir)?;
-    migrate_store_files(dir)
-}
-
-fn migrate_store_files(dir: &Path) -> Result<(), String> {
-    let (from, to) = (dir.join(ENVARSA_STORE_FILE), dir.join(STORE_FILE));
-    move_if_new(&from, &to)?;
-    move_if_new(&store::backup_path(&from), &store::backup_path(&to))
-}
-
-fn move_if_new(from: &Path, to: &Path) -> Result<(), String> {
-    if !from.exists() || to.exists() {
-        return Ok(());
-    }
-    fs::rename(from, to).map_err(|e| {
-        format!(
-            "could not move {} to {}: {e}. Close any other copy of Envarsa or Envarso and start Envarso again.",
-            from.display(),
-            to.display()
-        )
-    })
-}
-
 /// Where the store lives unless something overrides it:
 /// `Envarso Data/envarso.store` beside a downloaded build,
 /// `<app data dir>/envarso.store`, or `<data dir>/envarso.store` in the
@@ -389,29 +339,6 @@ fn resolve_store_path_with(
     }
 
     (default, false)
-}
-
-/// The identifier installed builds used: the Windows installer, and the
-/// AppImage and .deb before 2.0.
-const INSTALLED_ID: &str = "com.envarsa.app";
-
-/// The store an installed copy of Envarsa kept, if there is one, for a
-/// downloaded build to offer copying on its first run.
-pub fn installed_store(app: &tauri::AppHandle) -> Option<PathBuf> {
-    let path = app.path();
-    installed_store_in(&path.data_dir().ok()?, &path.config_dir().ok()?)
-}
-
-/// `<data dir>/com.envarsa.app/envarsa.store`, or wherever that copy's
-/// `config.json` says an earlier version moved it.
-fn installed_store_in(data_dir: &Path, config_dir: &Path) -> Option<PathBuf> {
-    let config = load_config(&config_dir.join(INSTALLED_ID).join("config.json"));
-    let (path, _) = resolve_store_path_with(
-        None,
-        config.store_path.as_deref(),
-        data_dir.join(INSTALLED_ID).join(ENVARSA_STORE_FILE),
-    );
-    path.exists().then_some(path)
 }
 
 /// Load the store file into a session. A missing file means first run:
@@ -603,115 +530,6 @@ mod tests {
             None,
             "Store, Flatpak and dev builds keep the per-user folders"
         );
-    }
-
-    #[test]
-    fn an_installed_copys_store_is_found_where_it_kept_it() {
-        let dir = tmp_dir("installed");
-        let (data, config) = (dir.join("data"), dir.join("config"));
-        assert_eq!(
-            installed_store_in(&data, &config),
-            None,
-            "nothing installed"
-        );
-
-        let default = data.join("com.envarsa.app").join("envarsa.store");
-        fs::create_dir_all(default.parent().unwrap()).unwrap();
-        fs::write(&default, "{}").unwrap();
-        assert_eq!(installed_store_in(&data, &config), Some(default));
-
-        // A store an earlier version's Settings moved elsewhere.
-        let moved = dir.join("sync").join("envarsa.store");
-        fs::create_dir_all(moved.parent().unwrap()).unwrap();
-        fs::write(&moved, "{}").unwrap();
-        let cfg = Config {
-            store_path: Some(moved.to_string_lossy().into_owned()),
-            ..Config::default()
-        };
-        save_config(&config.join("com.envarsa.app").join("config.json"), &cfg).unwrap();
-        assert_eq!(installed_store_in(&data, &config), Some(moved));
-
-        fs::remove_dir_all(dir).ok();
-    }
-
-    #[test]
-    fn a_downloaded_builds_envarsa_data_moves_to_envarso_data() {
-        let dir = tmp_dir("migrate-portable");
-        let old = dir.join(ENVARSA_DATA_FOLDER);
-        fs::create_dir_all(&old).unwrap();
-        fs::write(old.join(ENVARSA_STORE_FILE), "store").unwrap();
-        fs::write(old.join("envarsa.store.bak"), "bak").unwrap();
-        fs::write(old.join("config.json"), "{}").unwrap();
-
-        let new = dir.join(DATA_FOLDER);
-        migrate_portable(&new).unwrap();
-        assert!(!old.exists());
-        assert_eq!(fs::read_to_string(new.join(STORE_FILE)).unwrap(), "store");
-        assert_eq!(
-            fs::read_to_string(new.join("envarso.store.bak")).unwrap(),
-            "bak"
-        );
-        assert!(new.join("config.json").exists());
-
-        migrate_portable(&new).unwrap();
-        assert_eq!(
-            fs::read_to_string(new.join(STORE_FILE)).unwrap(),
-            "store",
-            "a second run changes nothing"
-        );
-        fs::remove_dir_all(dir).ok();
-    }
-
-    #[test]
-    fn migration_never_overwrites_an_envarso_library() {
-        let dir = tmp_dir("migrate-existing");
-        let old = dir.join(ENVARSA_DATA_FOLDER);
-        let new = dir.join(DATA_FOLDER);
-        fs::create_dir_all(&old).unwrap();
-        fs::create_dir_all(&new).unwrap();
-        fs::write(old.join(ENVARSA_STORE_FILE), "old").unwrap();
-        fs::write(new.join(ENVARSA_STORE_FILE), "stray").unwrap();
-        fs::write(new.join(STORE_FILE), "new").unwrap();
-
-        migrate_portable(&new).unwrap();
-        assert_eq!(
-            fs::read_to_string(old.join(ENVARSA_STORE_FILE)).unwrap(),
-            "old"
-        );
-        assert_eq!(
-            fs::read_to_string(new.join(ENVARSA_STORE_FILE)).unwrap(),
-            "stray"
-        );
-        assert_eq!(fs::read_to_string(new.join(STORE_FILE)).unwrap(), "new");
-        fs::remove_dir_all(dir).ok();
-    }
-
-    #[test]
-    fn store_files_are_renamed_in_place() {
-        let dir = tmp_dir("migrate-files");
-        fs::write(dir.join(ENVARSA_STORE_FILE), "store").unwrap();
-        migrate_store_files(&dir).unwrap();
-        assert!(!dir.join(ENVARSA_STORE_FILE).exists());
-        assert_eq!(fs::read_to_string(dir.join(STORE_FILE)).unwrap(), "store");
-        assert!(!dir.join("envarso.store.bak").exists(), "no .bak to move");
-
-        migrate_store_files(&dir.join("absent")).unwrap();
-        fs::remove_dir_all(dir).ok();
-    }
-
-    #[test]
-    fn a_failed_move_is_an_error_naming_both_paths() {
-        let dir = tmp_dir("migrate-fail");
-        let from = dir.join(ENVARSA_STORE_FILE);
-        fs::write(&from, "store").unwrap();
-        let to = dir.join("missing-parent").join(STORE_FILE);
-        let err = move_if_new(&from, &to).unwrap_err();
-        assert!(
-            err.contains(&from.display().to_string()) && err.contains(&to.display().to_string()),
-            "{err}"
-        );
-        assert!(from.exists(), "the library stays where it was");
-        fs::remove_dir_all(dir).ok();
     }
 
     #[test]

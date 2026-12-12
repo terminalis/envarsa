@@ -1,5 +1,5 @@
 {
-  "io.github.terminalis.Envarso": [
+  "com.envarso.envarso": [
     "appstream-external-screenshot-url",
     "appstream-screenshots-not-mirrored-in-ostree"
   ]

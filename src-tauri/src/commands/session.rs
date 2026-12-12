@@ -29,9 +29,6 @@ pub struct StatusPayload {
     /// the env var doesn't override that). The UI offers to move it to
     /// the default location then.
     pub custom_location: bool,
-    /// An installed copy's store, which a downloaded build offers to copy
-    /// on its first run (`copy_installed_store`).
-    pub installed_store: Option<String>,
     pub backup_exists: bool,
     pub project_count: Option<usize>,
     pub error: Option<String>,
@@ -71,10 +68,6 @@ fn status_of(inner: &Inner, version: &semver::Version) -> StatusPayload {
                 .store_path
                 .as_deref()
                 .is_some_and(|p| !p.trim().is_empty()),
-        installed_store: inner
-            .installed_store
-            .as_ref()
-            .map(|p| p.to_string_lossy().to_string()),
         backup_exists: store::backup_path(&inner.store_path).exists(),
         project_count,
         error,

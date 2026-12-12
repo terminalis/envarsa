@@ -1,11 +1,10 @@
 // The store itself: the lock and recovery gate, the settings dialog
-// (location, export, encryption, updates), the export dialog and the
-// first-run offer to copy an installed copy's library.
+// (location, export, encryption, updates) and the export dialog.
 import { api } from '../api.js';
 import { esc, errText } from '../util.js';
 import { ICONS, brandMark, modalShell } from '../kit.js';
 import {
-  S, $, run, busy, toast, renderModal, openModal, closeModal, focusNext, formError, boot, refreshStatus,
+  S, $, run, toast, renderModal, openModal, closeModal, focusNext, formError, boot, refreshStatus,
 } from '../app.js';
 
 // ------------------------------------------------------------------ gate
@@ -165,18 +164,6 @@ function exportStoreModal(S, m) {
   </form>`);
 }
 
-// The one-time offer on a downloaded build's first run (main.js opens it).
-function copyInstalledModal(S, m) {
-  return modalShell({ cls: 'copy-installed', label: 'Copy your library?' }, `
-  <p>Envarso found the library an installed copy of Envarsa keeps:</p>
-  <p class="mono settings-path" title="${esc(S.status.installedStore)}">${esc(S.status.installedStore)}</p>
-  <p class="muted">This copy keeps its library in the <span class="mono">Envarso Data</span> folder beside it. Copying leaves the installed copy's file where it is.</p>
-  <footer class="modal-foot">
-    <button class="btn" data-act="close-modal">Start empty</button>
-    <button class="btn btn-accent" data-act="copy-installed-store"${m.busy ? ' disabled' : ''}>${m.busy ? 'Copying…' : 'Copy the library'}</button>
-  </footer>`);
-}
-
 // ---------------------------------------------------------------- updates
 
 // classList only, no innerHTML: an auto-check landing seconds after boot
@@ -206,7 +193,6 @@ export const modals = {
       renderModal();
     },
   },
-  'copy-installed': { view: copyInstalledModal },
 };
 
 export const actions = {
@@ -250,11 +236,6 @@ export const actions = {
     await api.restoreBackup();
     await boot();
     toast('Previous version restored');
-  }),
-  'copy-installed-store': busy('copy-installed', async () => {
-    await api.copyInstalledStore();
-    await boot();
-    toast('Library copied');
   }),
   'retry-boot': run(async () => boot()),
 };
